@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Primary & Standard Meta Tags -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ravenwood Faire 0.2.0 — Bourbon County</title>
+<meta name="title" content="Ravenwood Faire">
+<meta name="description" content="Ten distinct trees in county parcels around Bourbon. Clear a frontier tree to annex its parcel.">
+<link rel="canonical" href="https://www.redeyegame.com/RavenwoodFaire">
+<meta name="theme-color" content="#f3efe6">
+<meta name="color-scheme" content="light">
+
+<!-- Open Graph / Facebook / LinkedIn / Discord / Slack -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.redeyegame.com/RavenwoodFaire">
+<meta property="og:site_name" content="Ravenwood Faire">
+<meta property="og:title" content="Ravenwood Faire">
+<meta property="og:description" content="Ten distinct trees in county parcels around Bourbon. Clear a frontier tree to annex its parcel.">
+<meta property="og:image" content="https://www.redeyegame.com/RavenwoodFaire/rwf_preview.png">
+<meta property="og:image:secure_url" content="https://www.redeyegame.com/RavenwoodFaire/rwf_preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Ravenwood Faire">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://www.redeyegame.com/RavenwoodFaire">
+<meta name="twitter:title" content="Ravenwood Faire">
+<meta name="twitter:description" content="Ten distinct trees in county parcels around Bourbon. Clear a frontier tree to annex its parcel.">
+<meta name="twitter:image" content="https://www.redeyegame.com/RavenwoodFaire/rwf_preview.png">
+<meta name="twitter:image:alt" content="Ravenwood Faire">
+<style>
+/* FTS FUTURO / Ravenwood Faire 0.1.0 */
+:root{
+  color-scheme:light;
+  --paper:#f3efe6;--panel:#ebe6d9;--line:#d8d2c0;--ink:#15181a;
+  --muted:#5c6058;--muted-2:#85887e;--leaf:#5f8f2b;--soil:#493626;
+  --amber:#9a6819;--focus:#155eaa;--safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);--hit:60px;
+}
+*{box-sizing:border-box}
+html{min-width:320px;min-height:100%;background:var(--paper);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink);font-family:"Avenir Next","Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;touch-action:manipulation}
+button:focus-visible,dialog button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.app{height:100vh;height:100dvh;min-height:360px;padding:max(8px,var(--safe-top)) max(12px,var(--safe-right)) max(8px,var(--safe-bottom)) max(12px,var(--safe-left));display:grid;grid-template-rows:auto minmax(120px,1fr) auto;gap:12px;overflow:auto;overscroll-behavior:contain}
+.mast{width:min(100%,1400px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#d9e4a7;font-size:21px;flex:none}
+h1{margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1;font-weight:820;letter-spacing:.015em;text-transform:uppercase}
+.edition{margin:5px 0 0;font-size:11px;line-height:1.2;font-weight:650;letter-spacing:.095em;color:var(--muted);text-transform:uppercase}
+.mast-actions{display:flex;align-items:center;gap:8px;flex:none}
+.header-button{min-height:48px;min-width:76px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;font-weight:750;padding:8px 14px;cursor:pointer}
+.header-button[aria-pressed="true"]{background:#e0e7d2;border-color:#a4b779;color:#314729}
+.play{width:min(100%,1400px);min-height:0;margin:0 auto;display:grid;grid-template-rows:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#f5f1e9 0%,#eeeadf 100%);overflow:hidden;position:relative}
+.stage{min-height:0;position:relative;overflow:hidden;touch-action:manipulation}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scene-label{position:absolute;left:12px;top:12px;z-index:2;max-width:min(70%,440px);margin:0;padding:7px 11px;border-radius:10px;background:rgba(243,239,230,.88);border:1px solid rgba(216,210,192,.78);color:var(--muted);font-size:12px;font-weight:680;line-height:1.3;pointer-events:none}
+.scene-corner{position:absolute;right:12px;top:12px;z-index:2;padding:7px 10px;border:1px solid rgba(216,210,192,.8);border-radius:10px;background:rgba(243,239,230,.9);font-size:12px;font-weight:750;letter-spacing:.05em}
+.tree-dock{width:min(100%,1100px);margin:0 auto;padding:0 12px max(8px,var(--safe-bottom));display:grid;grid-template-columns:minmax(184px,1fr) minmax(184px,1fr) minmax(360px,1.85fr);gap:10px;align-items:stretch}
+.tree-choice{min-width:0;min-height:var(--hit);display:flex;align-items:center;gap:11px;padding:8px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);text-align:left;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s}
+.tree-choice[aria-pressed="true"]{background:#e6ebda;border:2px solid #6f843e;box-shadow:inset 0 0 0 1px rgba(95,143,43,.14)}
+.tree-thumb{width:44px;height:44px;flex:none;border-radius:9px;background:#f2efdf}
+.tree-copy{min-width:0;display:grid;gap:2px}
+.tree-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:830;letter-spacing:.035em;text-transform:uppercase}
+.tree-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
+.selected-state{display:grid;grid-template-columns:minmax(0,1fr) minmax(154px,43%);align-items:center;gap:10px;min-height:26px}
+.status-copy{min-width:0;flex:1}
+.status-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#condition{margin:0;font-size:15px;line-height:1.1;font-weight:830}
+#hitCount{flex:none;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grow-track{height:4px;margin-top:6px;border-radius:4px;background:#d7dbc9;overflow:hidden}
+#growBar{height:100%;width:0;background:var(--leaf);transform-origin:left;transition:width .22s linear}
+#growText{margin:4px 0 0;color:#48543a;font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
+#actionHint{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.25}
+#chop{min-width:0;width:100%;min-height:var(--hit);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #314825;border-radius:13px;background:#375329;color:#fff;text-align:left;font-weight:800;cursor:pointer;white-space:nowrap}
+#chop[aria-disabled="true"]{background:#68765e;border-color:#68765e;cursor:default}
+#chop .keycap{opacity:.74;font-size:20px;line-height:1}
+.track-marks{display:none}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#live{position:fixed}
+dialog{width:min(480px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(82dvh,680px);padding:0;border:1px solid #c8c1ae;border-radius:20px;background:#f3efe6;color:var(--ink);box-shadow:0 24px 88px rgba(24,26,21,.25);overflow:hidden}
+dialog::backdrop{background:rgba(25,28,25,.36);backdrop-filter:blur(3px)}
+.dialog-scroll{max-height:min(82dvh,680px);overflow:auto;padding:20px}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dialog-head h2{margin:0;font-size:21px;line-height:1.15}
+.dialog-head p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+.icon-button{width:48px;height:48px;flex:none;border:1px solid var(--line);border-radius:12px;background:#ebe6d9;font-size:21px;font-weight:700;cursor:pointer}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.detail-tree{min-width:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#ebe6d9}
+.detail-tree h3{margin:0 0 4px;font-size:14px;line-height:1.2;text-transform:uppercase;overflow-wrap:anywhere}
+.detail-tree em{display:block;min-height:30px;color:var(--muted);font-size:12px;line-height:1.35}
+.detail-tree dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:8px 0 0;font-size:12px}
+.detail-tree dt{color:var(--muted)}.detail-tree dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.details-map{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#ebe6d9}
+.details-map h3{margin:0;font-size:14px}.details-map p{margin:4px 0 10px;color:var(--muted);font-size:12px}
+.mini{width:min(100%,208px);margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;overflow:hidden;border-radius:7px}
+.mini i{aspect-ratio:1;border-radius:2px;position:relative}
+.mini i::after{content:"";position:absolute;width:10px;height:10px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:60% 15%;background:transparent}
+.mini i.mark-a::after{background:#314e22;transform:translate(-85%,-60%) rotate(-10deg)}
+.mini i.mark-b::after{background:#b47720;transform:translate(-15%,-60%) rotate(10deg)}
+.utility-list{display:grid;gap:8px;margin-top:14px}
+.utility-toggle{min-height:var(--hit);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f7f4ec;font-size:14px;font-weight:700}
+.utility-toggle input{width:24px;height:24px;accent-color:#375329}
+.dialog-actions{display:flex;gap:8px;margin-top:14px}
+.dialog-actions button{min-height:var(--hit);flex:1;border:1px solid var(--line);border-radius:12px;background:#ebe6d9;font-weight:760;cursor:pointer}
+.replay-link{min-height:var(--hit);display:grid;place-items:center;padding:10px;text-decoration:none;color:#375329}
+.paused-shade{position:absolute;inset:0;z-index:3;display:none;place-items:center;background:rgba(243,239,230,.42);pointer-events:none}
+.paused-shade span{padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:#f3efe6;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.paused .paused-shade{display:grid}
+@media(max-width:700px){
+  :root{--hit:60px}
+  .app{padding-left:max(8px,var(--safe-left));padding-right:max(8px,var(--safe-right));gap:8px}
+  .mast{min-height:42px;gap:8px}.brand{gap:8px}.brand-mark{width:30px;height:30px}
+  .edition{font-size:9px;margin-top:3px}.mast-actions{gap:6px}.header-button{min-height:48px;min-width:54px;padding:6px 10px;font-size:12px;border-radius:11px}
+  .play{border-radius:16px}
+  .scene-label{left:8px;top:8px;max-width:65%;padding:6px 8px;font-size:11px}
+  .scene-corner{right:8px;top:8px;padding:6px 8px;font-size:10px}
+  .tree-dock{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:0 2px max(6px,var(--safe-bottom))}
+  .tree-choice{min-height:60px;padding:6px 7px;gap:7px;border-radius:12px}.tree-thumb{width:34px;height:38px}
+  .tree-title{font-size:11px;letter-spacing:.015em}.tree-meta{font-size:10px}
+  .selected-state{grid-column:1/-1;gap:8px;grid-template-columns:minmax(0,1fr) minmax(136px,42%);}.status-line{gap:5px}#condition{font-size:14px}#hitCount{font-size:10px}#growText{font-size:10px}#actionHint{font-size:10px}
+  #chop{width:100%;min-width:0;min-height:58px;border-radius:13px;font-size:14px;padding:9px 9px}
+  .dialog-scroll{padding:14px}.dialog-head h2{font-size:19px}
+}
+@media(max-width:390px){
+  h1{font-size:clamp(17px,5.1vw,20px)}.brand-mark{width:28px;height:28px;font-size:18px}
+  .tree-choice{gap:5px;padding-left:5px;padding-right:5px}.tree-thumb{width:29px;height:34px}
+  .tree-title{font-size:10px}.tree-meta{font-size:9px}
+  .selected-state{align-items:center;grid-template-columns:minmax(0,1fr) minmax(126px,42%)}.status-copy{max-width:100%}
+}
+@media(max-width:350px){.edition{display:none}.header-button{min-width:48px;padding-left:7px;padding-right:7px}.mast-actions{gap:4px}}
+@media(max-height:560px) and (orientation:landscape){
+  .app{grid-template-rows:auto minmax(100px,1fr) auto;gap:6px;padding-top:max(4px,var(--safe-top));padding-bottom:max(4px,var(--safe-bottom))}
+  .mast{min-height:38px}.brand-mark{width:28px;height:28px}.edition{display:none}.header-button{min-height:44px}
+  .tree-dock{width:min(100%,1040px);grid-template-columns:minmax(130px,.8fr) minmax(130px,.8fr) minmax(250px,1.35fr);gap:8px}
+  .tree-choice{min-height:52px}.tree-thumb{width:32px;height:34px}
+  .selected-state{grid-column:3;grid-row:1;min-height:48px;gap:6px;grid-template-columns:minmax(0,1fr) minmax(120px,42%)}
+  #chop{min-width:0;min-height:52px;padding:8px;font-size:12px}
+}
+@media(min-width:701px) and (max-height:540px){.scene-label,.scene-corner{top:6px}.tree-dock{gap:7px}.tree-choice{min-height:50px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(hover:none){.tree-choice:hover,.header-button:hover,#chop:hover{filter:none}}
+/* County increment: ten native targets remain in view; the long inventory stays in Details. */
+.tree-dock{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:8px;padding:0 12px max(8px,var(--safe-bottom));width:min(100%,1180px)}
+.tree-choices{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;min-width:0}
+.tree-choice{min-height:56px;padding:7px;gap:7px}
+.tree-number{display:grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:#d7d9ca;color:#27331d;font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;flex:none}
+.tree-choice[data-status="frontier"]{background:#f4e7c6;border-color:#af8234}
+.tree-choice[data-status="frontier"] .tree-number{background:#c89135;color:#161711}
+.tree-choice[data-status="owned"]{background:#dce8d1;border-color:#88a673}
+.tree-choice[data-status="owned"] .tree-number{background:#4c7740;color:white}
+.tree-choice[data-status="waiting"]{opacity:.8}
+.tree-choice[aria-pressed="true"]{outline:2px solid #243b2c;outline-offset:1px}
+.selected-state{grid-column:1;grid-template-columns:minmax(0,1fr) minmax(154px,28%)}
+.county-summary{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.county-summary strong{font-size:14px;color:#294d32}
+.tree-list-title{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.detail-tree h4{margin:0 0 4px;font-size:14px;line-height:1.2;text-transform:uppercase;overflow-wrap:anywhere}
+.mini i{border:1px solid rgba(29,42,27,.13)}
+.mini i.outside{background:#29322c!important;opacity:.5}
+.mini i.waiting{filter:saturate(.55);opacity:.62}
+.mini i.frontier{box-shadow:inset 0 0 0 2px #c58e2e}
+.mini i.owned{box-shadow:inset 0 0 0 2px #3e733a}
+.mini i.mark-tree::after{content:attr(data-tree);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#273d28;color:white;font:bold 10px/1 system-ui;transform:translate(-50%,-50%)}
+.mini i.mark-tree.frontier::after{background:#9a6819}
+#sourceNote{line-height:1.4}
+@media(max-width:700px){
+ .tree-dock{width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;padding:0 2px max(6px,var(--safe-bottom));gap:7px}
+ .tree-choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .tree-choice{min-height:50px;padding:5px;justify-content:center}
+ .tree-number{min-width:27px;height:27px;font-size:11px}
+ .tree-copy{display:none}
+ .selected-state{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(126px,38%)}
+ .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .tree-dock{grid-template-columns:minmax(0,1fr) minmax(210px,28%);grid-template-rows:auto;gap:8px}
+ .tree-choices{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,26px);gap:3px}
+ .tree-choice{min-height:26px;padding:2px;justify-content:center}.tree-number{height:22px;min-width:23px;font-size:10px}.tree-copy{display:none}
+ .selected-state{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr) minmax(96px,42%);min-height:0}
+ #chop{min-height:52px}
+}
+@media(max-width:390px) and (max-height:560px) and (orientation:landscape){.tree-dock{grid-template-columns:minmax(0,1fr)}.tree-choices{grid-template-rows:repeat(2,32px)}.selected-state{grid-column:1;grid-row:2}}
+.mini i.core::after{content:"B";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f5edda;color:#24402c;font:bold 10px/1 system-ui;box-shadow:0 0 0 1px #385a3a;transform:translate(-50%,-50%)}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="mast">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">♣</span><div><h1>Ravenwood Faire</h1><p class="edition">BOURBON · CRAWFORD COUNTY · FIELD STUDY 02</p></div></div>
+    <div class="mast-actions"><button class="header-button" id="pause" type="button" aria-pressed="false"><span id="pauseText">Pause</span></button><button class="header-button" id="menu" type="button" aria-haspopup="dialog" aria-controls="details">Details</button></div>
+  </header>
+  <main class="play" id="panel" aria-label="Bourbon county forest">
+    <section class="stage" id="stage" aria-label="County parcels and trees">
+      <canvas id="c" role="img" aria-label="Ten trees on a partitioned county map around Bourbon." tabindex="-1"></canvas>
+      <p class="scene-label" id="sceneLabel" aria-hidden="true">BOURBON · CRAWFORD COUNTY</p>
+      <span class="scene-corner" id="worldLabel" aria-hidden="true">10 TREES · 10 PARCELS</span>
+      <div class="paused-shade" id="paused" aria-hidden="true"><span>Forest paused</span></div>
+    </section>
+    <section class="tree-dock" aria-label="Ten tree selection and action">
+      <div class="tree-choices" role="group" aria-label="Select a tree parcel"><button class="tree-choice" id="pick0" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">01</span><span class="tree-copy"><span class="tree-title" id="treeName0">Tree 01</span><span class="tree-meta" id="treeMeta0">Parcel 01</span></span></button>
+<button class="tree-choice" id="pick1" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">02</span><span class="tree-copy"><span class="tree-title" id="treeName1">Tree 02</span><span class="tree-meta" id="treeMeta1">Parcel 02</span></span></button>
+<button class="tree-choice" id="pick2" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">03</span><span class="tree-copy"><span class="tree-title" id="treeName2">Tree 03</span><span class="tree-meta" id="treeMeta2">Parcel 03</span></span></button>
+<button class="tree-choice" id="pick3" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">04</span><span class="tree-copy"><span class="tree-title" id="treeName3">Tree 04</span><span class="tree-meta" id="treeMeta3">Parcel 04</span></span></button>
+<button class="tree-choice" id="pick4" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">05</span><span class="tree-copy"><span class="tree-title" id="treeName4">Tree 05</span><span class="tree-meta" id="treeMeta4">Parcel 05</span></span></button>
+<button class="tree-choice" id="pick5" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">06</span><span class="tree-copy"><span class="tree-title" id="treeName5">Tree 06</span><span class="tree-meta" id="treeMeta5">Parcel 06</span></span></button>
+<button class="tree-choice" id="pick6" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">07</span><span class="tree-copy"><span class="tree-title" id="treeName6">Tree 07</span><span class="tree-meta" id="treeMeta6">Parcel 07</span></span></button>
+<button class="tree-choice" id="pick7" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">08</span><span class="tree-copy"><span class="tree-title" id="treeName7">Tree 08</span><span class="tree-meta" id="treeMeta7">Parcel 08</span></span></button>
+<button class="tree-choice" id="pick8" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">09</span><span class="tree-copy"><span class="tree-title" id="treeName8">Tree 09</span><span class="tree-meta" id="treeMeta8">Parcel 09</span></span></button>
+<button class="tree-choice" id="pick9" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">10</span><span class="tree-copy"><span class="tree-title" id="treeName9">Tree 10</span><span class="tree-meta" id="treeMeta9">Parcel 10</span></span></button></div>
+      <div class="selected-state" id="actionPanel">
+        <div class="status-copy"><div class="status-line"><h2 id="condition">Sapling</h2><span id="hitCount">0 / 3 strikes</span></div>
+          <div class="grow-track" id="growTrack" role="progressbar" aria-label="Selected tree growth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2"><div id="growBar"></div></div>
+          <p id="growText">2% grown</p><p id="actionHint">Annex a neighboring parcel by clearing its tree.</p>
+        </div>
+        <button id="chop" type="button" aria-disabled="true" aria-describedby="condition hitCount actionHint"><span id="chopText">Too young</span><span class="keycap" aria-hidden="true">↵</span></button>
+      </div>
+    </section>
+  </main>
+  <p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
+  <dialog id="details" aria-labelledby="detailsTitle"><div class="dialog-scroll">
+    <header class="dialog-head"><div><h2 id="detailsTitle">Bourbon field map</h2><p>Ten tree parcels. Clear the highlighted frontier to extend the territory.</p></div><button class="icon-button" id="closeDetails" type="button" aria-label="Close details">×</button></header>
+    <div class="county-summary"><strong id="annexedCount">0 / 10 parcels annexed</strong><span>·</span><span id="elevationNote">Elevation source loading</span></div>
+    <section class="details-map" aria-labelledby="mapTitle"><h3 id="mapTitle">County partitions · 8 × 8</h3><p>Gold: annexable frontier · green: held · dim: waiting · dark: outside county. Numbers identify the ten trees.</p><div class="mini" id="mini" aria-hidden="true"></div><p>Forest seed <strong id="forestSeed">—</strong> · Trees cleared this visit <strong id="clearedCount">0</strong></p><p id="sourceNote"></p></section>
+    <h3 class="tree-list-title">Tree objects</h3><div class="detail-grid"><section class="detail-tree" aria-labelledby="detailName0"><h4 id="detailName0">Tree 01</h4><em id="detailLatin0"></em><dl><dt>Parcel</dt><dd id="detailZone0">—</dd><dt>State</dt><dd id="detailStage0">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed0">—</dd><dt>Height</dt><dd id="detailHeight0">—</dd><dt>Grid</dt><dd id="detailCell0">—</dd><dt>Elevation</dt><dd id="detailElevation0">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName1"><h4 id="detailName1">Tree 02</h4><em id="detailLatin1"></em><dl><dt>Parcel</dt><dd id="detailZone1">—</dd><dt>State</dt><dd id="detailStage1">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed1">—</dd><dt>Height</dt><dd id="detailHeight1">—</dd><dt>Grid</dt><dd id="detailCell1">—</dd><dt>Elevation</dt><dd id="detailElevation1">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName2"><h4 id="detailName2">Tree 03</h4><em id="detailLatin2"></em><dl><dt>Parcel</dt><dd id="detailZone2">—</dd><dt>State</dt><dd id="detailStage2">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed2">—</dd><dt>Height</dt><dd id="detailHeight2">—</dd><dt>Grid</dt><dd id="detailCell2">—</dd><dt>Elevation</dt><dd id="detailElevation2">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName3"><h4 id="detailName3">Tree 04</h4><em id="detailLatin3"></em><dl><dt>Parcel</dt><dd id="detailZone3">—</dd><dt>State</dt><dd id="detailStage3">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed3">—</dd><dt>Height</dt><dd id="detailHeight3">—</dd><dt>Grid</dt><dd id="detailCell3">—</dd><dt>Elevation</dt><dd id="detailElevation3">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName4"><h4 id="detailName4">Tree 05</h4><em id="detailLatin4"></em><dl><dt>Parcel</dt><dd id="detailZone4">—</dd><dt>State</dt><dd id="detailStage4">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed4">—</dd><dt>Height</dt><dd id="detailHeight4">—</dd><dt>Grid</dt><dd id="detailCell4">—</dd><dt>Elevation</dt><dd id="detailElevation4">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName5"><h4 id="detailName5">Tree 06</h4><em id="detailLatin5"></em><dl><dt>Parcel</dt><dd id="detailZone5">—</dd><dt>State</dt><dd id="detailStage5">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed5">—</dd><dt>Height</dt><dd id="detailHeight5">—</dd><dt>Grid</dt><dd id="detailCell5">—</dd><dt>Elevation</dt><dd id="detailElevation5">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName6"><h4 id="detailName6">Tree 07</h4><em id="detailLatin6"></em><dl><dt>Parcel</dt><dd id="detailZone6">—</dd><dt>State</dt><dd id="detailStage6">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed6">—</dd><dt>Height</dt><dd id="detailHeight6">—</dd><dt>Grid</dt><dd id="detailCell6">—</dd><dt>Elevation</dt><dd id="detailElevation6">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName7"><h4 id="detailName7">Tree 08</h4><em id="detailLatin7"></em><dl><dt>Parcel</dt><dd id="detailZone7">—</dd><dt>State</dt><dd id="detailStage7">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed7">—</dd><dt>Height</dt><dd id="detailHeight7">—</dd><dt>Grid</dt><dd id="detailCell7">—</dd><dt>Elevation</dt><dd id="detailElevation7">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName8"><h4 id="detailName8">Tree 09</h4><em id="detailLatin8"></em><dl><dt>Parcel</dt><dd id="detailZone8">—</dd><dt>State</dt><dd id="detailStage8">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed8">—</dd><dt>Height</dt><dd id="detailHeight8">—</dd><dt>Grid</dt><dd id="detailCell8">—</dd><dt>Elevation</dt><dd id="detailElevation8">—</dd></dl></section>
+<section class="detail-tree" aria-labelledby="detailName9"><h4 id="detailName9">Tree 10</h4><em id="detailLatin9"></em><dl><dt>Parcel</dt><dd id="detailZone9">—</dd><dt>State</dt><dd id="detailStage9">Sapling</dd><dt>Tree seed</dt><dd id="detailSeed9">—</dd><dt>Height</dt><dd id="detailHeight9">—</dd><dt>Grid</dt><dd id="detailCell9">—</dd><dt>Elevation</dt><dd id="detailElevation9">—</dd></dl></section></div>
+    <div class="utility-list"><label class="utility-toggle" for="motion"><span>Reduce motion and falling effects</span><input id="motion" type="checkbox"></label></div>
+    <div class="dialog-actions"><button id="sound" type="button" aria-pressed="false">Sound off</button><button id="fullscreen" type="button">Forest view</button></div><a class="replay-link" id="replay" href="?seed=1">Replay this forest</a>
+  </div></dialog>
+</div>
+
+<script>
+
+(() => {
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────
+   CONFIG
+   ───────────────────────────────────────────────────────────── */
+const GRID = 8;          // fixed 8×8
+const TILE_M = 3.8;      // metres per tile edge
+const GIRTH = 1.35;      // trunk exaggeration (readability at iso scale)
+const HEADROOM = 2.3;    // tile-widths of sky reserved above the grid
+const SLAB = 0.24;       // tile-widths of earth under the grid
+
+/* Game rules — single source of truth (UI, sim, tests read these). */
+const HITS = 3;              // strikes to fell
+const GROW_SEC = 120;        // sapling → full grown, sim seconds
+const RESPAWN_SEC = 3;       // stump → next sapling
+const FALL_SEC = 1.18;       // fall duration (motion-independent)
+const COOLDOWN_SEC = .24;    // min gap between accepted strikes
+const G0 = .02;              // growth at spawn
+const STRIKE_MIN = .16;      // saplings can't be felled
+const FIXED = 1 / 60;        // sim step
+const GROWTH_BUCKETS = 40;   // sprite rebuilds per growth cycle; drawImage scales between
+const GROW_DRAW_MS = 66;     // redraw cadence when only growth is animating
+// [upper bound (exclusive), key, label] — timeline v0.0.3
+const STAGES = [[.16, 'sapling', 'Sapling'], [.36, 'young', 'Young'], [.61, 'adolescent', 'Adolescent'], [.86, 'maturing', 'Maturing'], [Infinity, 'mature', 'Full grown']];
+
+/* ─────────────────────────────────────────────────────────────
+   MATH — seeded RNG + lattice noise (carried over from CRAWFORD COUNTY)
+   ───────────────────────────────────────────────────────────── */
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+function mulberry32(s) {
+  return function () {
+    s |= 0; s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash2(x, y, s) {
+  let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1013904223)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+function vnoise(x, y, s) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi, s), b = hash2(xi + 1, yi, s), c = hash2(xi, yi + 1, s), d = hash2(xi + 1, yi + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, oct, s) {
+  let sum = 0, a = 1, f = 1, n = 0;
+  for (let i = 0; i < oct; i++) { sum += a * vnoise(x * f, y * f, s); n += a; a *= 0.5; f *= 2.02; }
+  return sum / n;
+}
+/* 1-D organic profile noise: smooth knot interpolation, t∈[0,1] → [-1,1] */
+const knots = rng => Array.from({ length: 5 }, () => rng() * 2 - 1);
+function noise1(k, t) {
+  const n = k.length - 1, x = clamp(t, 0, 1) * n, i = Math.min(n - 1, Math.floor(x)), f = x - i, u = f * f * (3 - 2 * f);
+  return k[i] + (k[i + 1] - k[i]) * u;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   WORLD — one seed drives terrain and the tree sequence
+   ───────────────────────────────────────────────────────────── */
+function readSeed() {
+  try { const m = /[?#&]seed=(\d+)/.exec(location.search + location.hash); if (m) return parseInt(m[1], 10) >>> 0; } catch (e) {}
+  return (Math.random() * 4294967296) >>> 0;
+}
+const WORLD = readSeed();
+const ridgeAt = (x, y) => sstep(0.30, 0.70, fbm(x * 0.42 + 3.7, y * 0.42 + 9.1, 3, WORLD));   // 0 hollow … 1 ridge
+const gladeAt = (x, y) => fbm(x * 0.6 + 41, y * 0.6 + 17, 2, WORLD ^ 0x5bd1e995);
+const siteName = r => r < 0.33 ? 'Hollow' : r < 0.66 ? 'Slope' : 'Ridge';
+
+/* ─────────────────────────────────────────────────────────────
+   COLOUR
+   ───────────────────────────────────────────────────────────── */
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const css = (c, a) => a == null ? `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})` : `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+function ramp3(c0, c1, c2) {
+  const a = hex(c0), b = hex(c1), c = hex(c2), out = [];
+  for (let i = 0; i < 16; i++) { const t = i / 15; out.push(css(t < .5 ? mix(a, b, t * 2) : mix(b, c, (t - .5) * 2))); }
+  return out;
+}
+const col = (S, t) => S.ramp[Math.round(clamp(t, 0, 1) * 15)];
+
+/* ─────────────────────────────────────────────────────────────
+   SPECIES — Ozark natives, placed by ridge / hollow / glade
+   ───────────────────────────────────────────────────────────── */
+const SPECIES = {
+  shortleaf: { name: 'Shortleaf pine', latin: 'Pinus echinata', kind: 'pine',
+    H: [11, 14.5], rBase: [.24, .34], taper: .7, flare: .7, trunkTop: .985, t0: [.3, .42], Rf: [.25, .32], irr: 1.0,
+    bark: ['#b48a62', '#84603f', '#43301f'], leaf: ['#1c4630', '#3a7040', '#86b45a'] },
+  cedar: { name: 'Eastern red cedar', latin: 'Juniperus virginiana', kind: 'cedar',
+    H: [7, 10], rBase: [.16, .24], taper: .9, flare: .5, trunkTop: .9, t0: [.03, .07], Rf: [.17, .22], irr: .6,
+    bark: ['#b07d58', '#7d5538', '#412c1d'], leaf: ['#1b4137', '#2f6a56', '#74a684'] },
+  whiteoak: { name: 'White oak', latin: 'Quercus alba', kind: 'oak',
+    H: [10, 13], rBase: [.27, .38], taper: 1.25, flare: .55, trunkTop: .78, t0: [.34, .44], Rf: [.36, .44], irr: .9, envA: .8, envB: .6,
+    bark: ['#c2baa8', '#8f8674', '#50493f'], leaf: ['#2d5a24', '#5f9235', '#b8d85e'] },
+  postoak: { name: 'Post oak', latin: 'Quercus stellata', kind: 'oak',
+    H: [7.5, 10.5], rBase: [.23, .33], taper: 1.1, flare: .5, trunkTop: .74, t0: [.28, .38], Rf: [.36, .44], irr: 1.5, envA: .7, envB: .75,
+    bark: ['#9b8d7b', '#6a5e4f', '#3a3028'], leaf: ['#3b5a24', '#6f8f35', '#bccb60'] },
+};
+for (const k in SPECIES) SPECIES[k].ramp = ramp3(...SPECIES[k].leaf);
+
+function pickSpecies(rng, ridge, glade) {
+  const w = {
+    shortleaf: 0.12 + 2.4 * ridge * ridge,
+    postoak: 0.25 + 1.5 * Math.max(0, 1 - Math.abs(ridge - 0.6) * 2.4),
+    whiteoak: 0.25 + 2.3 * Math.pow(1 - ridge, 1.4),
+    cedar: 0.1 + 1.4 * sstep(0.55, 0.85, glade) * (1 - Math.abs(ridge - 0.5)),
+  };
+  let sum = 0; for (const k in w) sum += w[k];
+  let r = rng() * sum;
+  for (const k in w) { r -= w[k]; if (r <= 0) return k; }
+  return 'whiteoak';
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PROJECTION — fixed 2:1 dimetric, 30° elevation. Metres in, pixels out.
+   k = px per metre along a ground axis (before the 45° fold).
+   ───────────────────────────────────────────────────────────── */
+const P = (x, y, z, k) => [(x - y) * k * 0.5, (x + y) * k * 0.25 - z * k * 0.612];
+const LIGHT = (() => { const v = [-0.62, 0.22, 0.75], n = Math.hypot(...v); return v.map(a => a / n); })();
+const SHADOW = [0.55, -0.19];       // ground offset per metre of height (foreshortened for readability)
+const keyOf = (x, y, z) => (x + y) * 0.612 + z * 0.5;   // depth toward camera
+
+/* ─────────────────────────────────────────────────────────────
+   TREE GENERATION — organic profile mathematics
+     axis(t)      lean + knot-noise sway of the trunk centreline
+     radAt(t)     taper^p · root flare · bark noise
+     env(u)       crown radius envelope over crown height u∈[0,1]
+     lobe(θ,u)    3-harmonic angular modulation with height-twist
+   Output is a flat, depth-keyed list of primitives in metres.
+   ───────────────────────────────────────────────────────────── */
+function generateTree(seed, cell) {
+  const rng = mulberry32((seed * 2654435761) ^ 0x9e3779b9);
+  const ridge = ridgeAt(cell.x, cell.y), glade = gladeAt(cell.x, cell.y);
+  const key = pickSpecies(rng, ridge, glade), S = SPECIES[key], kind = S.kind;
+  const H = lerp(S.H[0], S.H[1], rng());
+  const rBase = lerp(S.rBase[0], S.rBase[1], rng()) * GIRTH;
+  const kx = knots(rng), ky = knots(rng), kr = knots(rng);
+  const leanA = rng() * TAU, leanM = H * (kind === 'pine' ? .02 + .035 * rng() : .03 + .07 * rng());
+  const sway = H * (kind === 'pine' ? .02 : .04);
+  const axis = t => { const s = t * t; return [Math.cos(leanA) * leanM * s + noise1(kx, t) * sway * t, Math.sin(leanA) * leanM * s + noise1(ky, t) * sway * t]; };
+  const tt = S.trunkTop;
+  const radAt = t => {
+    const core = .16 + .84 * Math.pow(1 - clamp(t / tt, 0, 1), S.taper);
+    return rBase * core * (1 + S.flare * Math.exp(-t * H / .55)) * (1 + .06 * noise1(kr, t));
+  };
+  const t0 = lerp(S.t0[0], S.t0[1], rng()), Rmax = H * lerp(S.Rf[0], S.Rf[1], rng()), ch = H * (1 - t0);
+  const A = [.15, .10, .06].map(a => a * S.irr), ph = [rng() * TAU, rng() * TAU, rng() * TAU], ps = [rng() * 4 - 2, rng() * 4 - 2, rng() * 4 - 2];
+  const lobe = (th, u) => clamp(1 + A[0] * Math.sin(th + ph[0] + ps[0] * u) + A[1] * Math.sin(2 * th + ph[1] + ps[1] * u) + A[2] * Math.sin(3 * th + ph[2] + ps[2] * u), .5, 1.6);
+  const env = u => kind === 'pine' ? Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), .55)), .9) * (1 - .12 * u)
+    : kind === 'cedar' ? Math.pow(1 - clamp(u, 0, .999), .82) * (.78 + .22 * Math.min(1, u * 4))
+    : Math.pow(Math.sin(Math.PI * Math.pow(clamp(u, 0, 1), S.envA)), S.envB);
+  const tAt = u => t0 + u * (1 - t0), zAt = u => tAt(u) * H;
+
+  const items = [];
+  let branchSeq = 0, activeBranch = -1;
+  const add = it => { it.i = items.length; it.branch = activeBranch; it.key = keyOf(it.x, it.y, it.z); items.push(it); };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const norm = v => { const n = Math.hypot(...v) || 1; return [v[0] / n, v[1] / n, v[2] / n]; };
+
+  // trunk
+  const NS = kind === 'pine' ? 22 : 16;
+  for (let i = 0; i < NS; i++) {
+    const a = i / NS * tt, b = (i + 1) / NS * tt, m = (a + b) / 2, [mx, my] = axis(m);
+    add({ t: 'seg', a, b, first: i === 0, x: mx, y: my, z: m * H, br: radAt(a) + H * tt / NS * .6, sr: radAt(m),
+      fur: Array.from({ length: 4 }, () => [rng() * 1.7 - .85, .5 + .5 * rng()]) });
+  }
+
+  const limb = (A0, B0, r0) => {
+    activeBranch = ++branchSeq;
+    const len = Math.hypot(B0[0] - A0[0], B0[1] - A0[1], B0[2] - A0[2]);
+    const C = [(A0[0] + B0[0]) / 2, (A0[1] + B0[1]) / 2, (A0[2] + B0[2]) / 2 + len * .16];
+    const q = s => [0, 1, 2].map(i => (1 - s) * (1 - s) * A0[i] + 2 * s * (1 - s) * C[i] + s * s * B0[i]);
+    const w = s => r0 * Math.pow(1 - s, .9) + .03, n = 6;
+    for (let i = 0; i < n; i++) {
+      const p0 = q(i / n), p1 = q((i + 1) / n);
+      add({ t: 'limb', p0, p1, w0: w(i / n), w1: w((i + 1) / n), x: (p0[0] + p1[0]) / 2, y: (p0[1] + p1[1]) / 2, z: (p0[2] + p1[2]) / 2, br: len / n });
+    }
+  };
+
+  if (kind === 'oak') {
+    const nl = Math.round(lerp(5, 8, rng())) + (key === 'whiteoak' ? 1 : 0);
+    for (let i = 0; i < nl; i++) {
+      const th = i / nl * TAU + rng() * .8, ta = lerp(t0 * .85, tt * .92, rng());
+      const [ax0, ay0] = axis(ta), ut = lerp(.3, .85, rng()), rho = env(ut) * lobe(th, ut) * Rmax * .8, [tx, ty] = axis(tAt(ut));
+      limb([ax0, ay0, ta * H], [tx + Math.cos(th) * rho, ty + Math.sin(th) * rho, zAt(ut)], radAt(ta) * .62);
+    }
+  }
+
+  if (kind === 'pine') {
+    const W = Math.round(lerp(13, 19, rng())), [cx0, cy0] = axis(tAt(.5)), cz = zAt(.5);
+    const tuft = (x, y, z, r, u) => {
+      const n = norm([x - cx0, y - cy0, (z - cz) * .9]), lit = .5 + .5 * dot(n, LIGHT);
+      const tone = clamp(.10 + .72 * lit + .16 * u + .1 * (rng() - .5), 0, 1);
+      const nd = Array.from({ length: 15 }, () => {
+        const a = rng() * TAU, d = Math.cos(a) * -.65 + Math.sin(a) * -.75;
+        return [a, lerp(.55, 1.12, rng()), d > .35 ? 2 : d < -.35 ? 0 : 1];
+      });
+      add({ t: 'tuft', x, y, z, r, br: r * 1.15, tone, nd });
+    };
+    for (let w = 0; w < W; w++) {
+      const u = .04 + .94 * (w + .5 * rng()) / W, z = zAt(u), [ax1, ay1] = axis(tAt(u));
+      const nb = 5 + Math.floor(rng() * 4), base = rng() * TAU;
+      for (let j = 0; j < nb; j++) {
+        if (rng() < .1) continue;
+        const th = base + j * TAU / nb + (rng() - .5) * .5;
+        const Lb = Rmax * env(u) * lobe(th, u) * lerp(.75, 1.1, rng());
+        if (Lb < .4) continue;
+        const dx = Math.cos(th) * Lb, dy = Math.sin(th) * Lb, dz = Lb * (-.10 + .26 * u);
+        activeBranch = ++branchSeq;
+        add({ t: 'limb', p0: [ax1, ay1, z], p1: [ax1 + dx, ay1 + dy, z + dz], w0: .05 + .02 * (1 - u), w1: .02, x: ax1 + dx / 2, y: ay1 + dy / 2, z: z + dz / 2, br: Lb / 2 });
+        for (const s of [.5, .78, 1]) {
+          tuft(ax1 + dx * s, ay1 + dy * s, z + dz * s + .14, lerp(.65, 1.05, rng()) * (.7 + .4 * env(u)), u);
+        }
+      }
+    }
+    const [tx, ty] = axis(.985);
+    for (let i = 0; i < 3; i++) tuft(tx + (rng() - .5) * .5, ty + (rng() - .5) * .5, H * (.965 + .03 * i / 2), .5, 1);
+  } else {
+    const cedar = kind === 'cedar', [cx0, cy0] = axis(tAt(.5)), cz = zAt(.5);
+    const pr = cedar ? [.4, .85] : [.8, 1.45], rbar = (pr[0] + pr[1]) / 2;
+    const area = (cedar ? .5 : .7) * 2 * Rmax * ch;
+    const N = Math.round(area / (Math.PI * rbar * rbar) * (cedar ? 8 : 7.5));
+    for (let i = 0; i < N; i++) {
+      const u = cedar ? .02 + .97 * Math.pow(rng(), .9) : .05 + .95 * rng(), th = rng() * TAU;
+      const e = env(u), Re = e * lobe(th, u) * Rmax, shell = (cedar ? .55 : .5) + (cedar ? .45 : .5) * Math.sqrt(rng()), rho = Re * shell;
+      const [ax1, ay1] = axis(tAt(u));
+      const x = ax1 + Math.cos(th) * rho, y = ay1 + Math.sin(th) * rho, z = zAt(u) + (rng() - .5) * .6;
+      const r = lerp(pr[0], pr[1], rng()) * (cedar ? .55 + .45 * Math.sqrt(e) : .7 + .5 * e);
+      const n = norm([x - cx0, y - cy0, (z - cz) * .9]), lit = .5 + .5 * dot(n, LIGHT);
+      const tone = clamp(.12 + .78 * lit * (.5 + .5 * shell) + .14 * u + .12 * (rng() - .5), 0, 1);
+      const nb = cedar ? 7 : 11;
+      activeBranch = 1000 + Math.floor((th + TAU) % TAU / TAU * 8);
+      add({ t: 'puff', x, y, z, r, br: r * 1.12, sx: cedar ? .8 : 1, sy: cedar ? 1.15 : .92, tone,
+        blobs: Array.from({ length: nb }, () => [rng() * TAU, Math.sqrt(rng()) * .8, lerp(.26, .46, rng()), rng() * 2 - 1]) });
+    }
+  }
+
+  return { seed, cell, key, S, H, axis, radAt, items, ridge, Rmax };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   RENDER — a tree becomes a cached sprite + a cached ground shadow.
+   Painter's algorithm over depth-keyed primitives.
+   ───────────────────────────────────────────────────────────── */
+function drawSeg(c, T, it, k, ox, oy) {
+  const S = T.S, R = .7071 * k;
+  const [ax, ay] = T.axis(it.a), [bx, by] = T.axis(it.b);
+  const p0 = P(ax, ay, it.a * T.H, k), p1 = P(bx, by, it.b * T.H, k);
+  const w0 = T.radAt(it.a) * R, w1 = T.radAt(it.b) * R;
+  const x0 = p0[0] + ox, y0 = p0[1] + oy, x1 = p1[0] + ox, y1 = p1[1] + oy, xm = (x0 + x1) / 2, wm = Math.max(w0, w1);
+  if (it.first) { c.fillStyle = S.bark[2]; c.beginPath(); c.ellipse(x0, y0, w0 * .98, w0 * .42, 0, 0, TAU); c.fill(); }
+  const g = c.createLinearGradient(xm - wm, 0, xm + wm, 0);
+  g.addColorStop(0, S.bark[0]); g.addColorStop(.42, S.bark[1]); g.addColorStop(1, S.bark[2]);
+  c.fillStyle = g;
+  c.beginPath(); c.moveTo(x0 - w0, y0 + .6); c.lineTo(x1 - w1, y1 - .6); c.lineTo(x1 + w1, y1 - .6); c.lineTo(x0 + w0, y0 + .6); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(28,18,10,.34)'; c.lineWidth = Math.max(.7, k * .008); c.beginPath();
+  for (const [f, l] of it.fur) { c.moveTo(x0 + f * w0, y0); c.lineTo(x1 + f * w1, y0 + (y1 - y0) * l); }
+  c.stroke();
+}
+function drawLimb(c, T, it, k, ox, oy) {
+  const S = T.S, R = .7071 * k, a = P(...it.p0, k), b = P(...it.p1, k), lw = (it.w0 + it.w1) * R;
+  c.lineCap = 'round';
+  c.strokeStyle = S.bark[2]; c.lineWidth = lw + .8;
+  c.beginPath(); c.moveTo(a[0] + ox, a[1] + oy); c.lineTo(b[0] + ox, b[1] + oy); c.stroke();
+  if (lw > 4.5) { c.strokeStyle = S.bark[1]; c.lineWidth = Math.max(.6, lw * .62);
+    c.beginPath(); c.moveTo(a[0] + ox - .4, a[1] + oy - .5); c.lineTo(b[0] + ox - .4, b[1] + oy - .5); c.stroke(); }
+}
+function drawPuff(c, T, it, k, ox, oy) {
+  const S = T.S, [sx, sy] = P(it.x, it.y, it.z, k), px = sx + ox, py = sy + oy, R = it.r * .7071 * k;
+  c.fillStyle = col(S, it.tone * .5); c.beginPath(); c.ellipse(px, py, R * 1.07 * it.sx, R * 1.07 * it.sy, 0, 0, TAU); c.fill();
+  c.fillStyle = col(S, it.tone * .9); c.beginPath(); c.ellipse(px, py, R * it.sx, R * it.sy, 0, 0, TAU); c.fill();
+  for (const [a, d, rr, j] of it.blobs) {
+    const dl = (Math.cos(a) * -.65 + Math.sin(a) * -.75) * d;
+    c.fillStyle = col(S, it.tone * .9 + .34 * dl + .12 * j + .06);
+    c.beginPath(); c.arc(px + Math.cos(a) * d * R * it.sx, py + Math.sin(a) * d * R * it.sy, rr * R, 0, TAU); c.fill();
+  }
+}
+function drawTuft(c, T, it, k, ox, oy) {
+  const S = T.S, [sx, sy] = P(it.x, it.y, it.z, k), px = sx + ox, py = sy + oy, R = it.r * .7071 * k;
+  c.fillStyle = col(S, it.tone * .48); c.beginPath(); c.ellipse(px, py, R * .5, R * .34, 0, 0, TAU); c.fill();
+  c.lineWidth = Math.max(.8, k * .0065); c.lineCap = 'round';
+  for (let b = 0; b < 3; b++) {
+    c.strokeStyle = col(S, it.tone + (b - 1) * .24); c.beginPath();
+    for (const nd of it.nd) { if (nd[2] !== b) continue; c.moveTo(px, py); c.lineTo(px + Math.cos(nd[0]) * nd[1] * R, py + Math.sin(nd[0]) * nd[1] * R * .78); }
+    c.stroke();
+  }
+}
+const DRAW = { seg: drawSeg, limb: drawLimb, puff: drawPuff, tuft: drawTuft };
+
+function mk(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; }
+
+// Growth thins the crown (stable per-item hash); damage removes stable branch groups.
+// Geometry and random streams never change on growth or strike.
+const density = g => .38 + .62 * sstep(0, .75, g);
+function retained(T, it) {
+  if (it.t === 'seg') return true;
+  if (hash2(it.i, 91, T.seed) > density(T.gb == null ? 1 : T.gb)) return false;
+  return !T.damage || hash2(it.branch, 37, T.seed) >= (T.damage === 1 ? .18 : .38);
+}
+function renderSprite(T, k, dpr) {
+  const R = .7071 * k;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const it of T.items) {
+    const [sx, sy] = P(it.x, it.y, it.z, k), r = it.br * R * 1.1;
+    if (sx - r < x0) x0 = sx - r; if (sx + r > x1) x1 = sx + r; if (sy - r < y0) y0 = sy - r; if (sy + r > y1) y1 = sy + r;
+  }
+  const pad = 24; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0);
+  const cv = mk(Math.ceil(w * dpr), Math.ceil(h * dpr)), c = cv.getContext('2d', { willReadFrequently: true });
+  c.scale(dpr, dpr);
+  const ox = -x0, oy = -y0;
+  for (const it of [...T.items].sort((a, b) => a.key - b.key)) if (retained(T, it)) DRAW[it.t](c, T, it, k, ox, oy);
+  if (T.damage) {
+    const cut = P(...T.axis(.055), T.H * .055, k), radius = T.radAt(.055) * .7071 * k;
+    c.fillStyle = '#321f13'; c.beginPath();
+    c.moveTo(ox + cut[0] - radius, oy + cut[1] - 3);
+    c.lineTo(ox + cut[0] + radius * (T.damage === 1 ? .05 : .7), oy + cut[1]);
+    c.lineTo(ox + cut[0] - radius, oy + cut[1] + 3 + T.damage); c.fill();
+    c.strokeStyle = '#eac48b'; c.lineWidth = 1.5; c.stroke();
+  }
+  const px = c.getImageData(0, 0, cv.width, cv.height).data, alpha = new Uint8Array(cv.width * cv.height);
+  for (let i = 0; i < alpha.length; i++) alpha[i] = px[i * 4 + 3];
+  return { cv, w, h, ox, oy, alpha, aw: cv.width, ah: cv.height };
+}
+
+function renderShadow(T, k, dpr) {
+  const R = .7071 * k, pts = [];
+  for (const it of T.items) {
+    if (it.t === 'limb' || !retained(T, it)) continue;
+    const gx = it.x + SHADOW[0] * it.z, gy = it.y + SHADOW[1] * it.z, r = it.t === 'seg' ? it.sr : it.r;
+    pts.push([...P(gx, gy, 0, k), r * R, r * R * .5]);
+  }
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [x, y, rx, ry] of pts) { x0 = Math.min(x0, x - rx); x1 = Math.max(x1, x + rx); y0 = Math.min(y0, y - ry); y1 = Math.max(y1, y + ry); }
+  const pad = 12; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0), cv = mk(Math.ceil(w * dpr), Math.ceil(h * dpr)), c = cv.getContext('2d');
+  c.scale(dpr, dpr); c.fillStyle = '#26330f';
+  for (const [x, y, rx, ry] of pts) { c.beginPath(); c.ellipse(x - x0, y - y0, rx, ry, 0, 0, TAU); c.fill(); }
+  return { cv, w, h, ox: -x0, oy: -y0 };
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GROUND — 8×8 slab. Tint follows the ridge/hollow field.
+   ───────────────────────────────────────────────────────────── */
+const G_HOLLOW = hex('#86a548'), G_MID = hex('#a0bb56'), G_RIDGE = hex('#bcc568');
+const tileColor = r => r < .5 ? mix(G_HOLLOW, G_MID, r * 2) : mix(G_MID, G_RIDGE, (r - .5) * 2);
+
+const COUNTY={"source":"OpenStreetMap / Geofabrik Missouri extract","snapshot":"2026-09-19T20:22:34Z","relation":1180505,"license":"ODbL 1.0","countyFips":"29055","boundary":[[-91.3098407,37.7327619],[-91.3094008,37.7436136],[-91.3094169,37.7500653],[-91.3094115,37.7580773],[-91.308918,37.7653547],[-91.3090039,37.7729706],[-91.3083549,37.7871892],[-91.3278437,37.7871657],[-91.344409,37.7875896],[-91.3667464,37.7881492],[-91.3911653,37.7883697],[-91.4376641,37.7888106],[-91.4744425,37.7889971],[-91.5002346,37.7888275],[-91.5288896,37.7889397],[-91.5248682,38.1523775],[-91.5346529,38.1522425],[-91.5351679,38.2109394],[-91.442814,38.2099952],[-91.4242746,38.2116138],[-91.4242316,38.2102649],[-91.3674547,38.2097255],[-91.3676321,38.2042636],[-91.3276361,38.2042379],[-91.2326378,38.2040475],[-91.1875887,38.2040599],[-91.1821013,38.2040614],[-91.1454695,38.2041814],[-91.1404973,38.2041686],[-91.1127609,38.2040969],[-91.0955415,38.2040983],[-91.0962178,38.1806944],[-91.0962434,38.1797528],[-91.0960194,38.1704726],[-91.0956931,38.15695],[-91.0945123,38.0050522],[-91.1005213,37.7399062],[-91.1463548,37.7409922],[-91.1470653,37.6973012],[-91.1534285,37.6973199],[-91.310499,37.7000912],[-91.3103832,37.70737],[-91.3103235,37.7111216],[-91.3100841,37.7218534],[-91.3099996,37.7256422],[-91.3098407,37.7327619]],"bourbon":[-91.2440329,38.1547698],"localBounds":[-91.40153289999999,38.066457299999996,-91.12153289999999,38.2234573],"elevation":{"source":"USGS EPQS / 3DEP dynamic elevation service","point":[-91.2440329,38.1547698],"feet":942.1640732660472,"meters":287.1716095314912,"resolutionMeters":1,"coverage":"Bourbon point only"}};
+/* Ravenwood Faire 0.2.0 — ten independent trees, Bourbon-centered county parcels. */
+const VERSION='0.2.0', POPULATION=10;
+const phaseNames={damaged:'Damaged',critical:'Critical',falling:'Timber!',cleared:'Cleared'};
+const stageOf=g=>STAGES.find(s=>g<s[0])||STAGES[STAGES.length-1];
+const scaleOf=g=>.16+.84*Math.pow(clamp(g,0,1),.8);
+const bucketOf=g=>g>=1?1:Math.max(G0,Math.floor(g*GROWTH_BUCKETS)/GROWTH_BUCKETS);
+const $=id=>document.getElementById(id), stage=$('stage'),canvas=$('c'),ctx=canvas.getContext('2d'),mini=$('mini'),live=$('live'),dialog=$('details');
+const Q=new URLSearchParams(location.search),TEST=Q.has('test'),DEBUG=TEST||Q.has('debug');
+const SLOT=Array.from({length:POPULATION},(_,i)=>String(i+1).padStart(2,'0'));
+const SITES=[{x:4,y:3},{x:4,y:2},{x:5,y:3},{x:4,y:4},{x:3,y:3},{x:5,y:2},{x:6,y:3},{x:5,y:4},{x:4,y:5},{x:3,y:4},{x:2,y:3}];
+const [WEST,SOUTH,EAST,NORTH]=COUNTY.localBounds;
+const lonLat=(x,y)=>[WEST+(x+.5)*(EAST-WEST)/GRID,NORTH-(y+.5)*(NORTH-SOUTH)/GRID];
+function inCounty([lon,lat]){let hit=false;const ring=COUNTY.boundary;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>lat)!==(b[1]>lat)&&lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])hit=!hit}return hit}
+const zoneMap=Array.from({length:GRID},(_,y)=>Array.from({length:GRID},(_,x)=>{
+  if(!inCounty(lonLat(x,y)))return -2;
+  let best=-1,d=Infinity;for(let s=0;s<SITES.length;s++){const q=(x-SITES[s].x)**2+(y-SITES[s].y)**2;if(q<d){d=q;best=s-1}}return best;
+}));
+const zoneCells=Array.from({length:POPULATION},(_,slot)=>[]),zoneNeighbors=Array.from({length:POPULATION},()=>new Set());
+for(let y=0;y<GRID;y++)for(let x=0;x<GRID;x++){
+  const z=zoneMap[y][x];if(z>=0)zoneCells[z].push({x,y});
+  for(const [dx,dy]of[[1,0],[0,1]]){const xx=x+dx,yy=y+dy;if(xx>=GRID||yy>=GRID||z===-2)continue;const other=zoneMap[yy][xx];if(other===-2||other===z)continue;if(z>=0)zoneNeighbors[z].add(other);if(other>=0)zoneNeighbors[other].add(z)}
+}
+const TOPO_SEED=1829;
+const terrainRidge=(x,y)=>sstep(.30,.70,fbm(x*.42+3.7,y*.42+9.1,3,TOPO_SEED));
+const bourbonRidge=terrainRidge(SITES[0].x,SITES[0].y);
+const measuredValues=COUNTY.demGrid?COUNTY.demGrid.flat().filter(Number.isFinite):[];
+const measuredLow=measuredValues.length?Math.min(...measuredValues):0,measuredHigh=measuredValues.length?Math.max(...measuredValues):1;
+function elevationAtCell(x,y){
+  if(COUNTY.demGrid){const grid=COUNTY.demGrid;return grid[y][x]}
+  return COUNTY.elevation.meters+(terrainRidge(x,y)-bourbonRidge)*46;
+}
+const elevationIsMeasured=!!COUNTY.demGrid;
+const terrainTone=(x,y)=>elevationIsMeasured&&Number.isFinite(elevationAtCell(x,y))?clamp((elevationAtCell(x,y)-measuredLow)/Math.max(1,measuredHigh-measuredLow),0,1):terrainRidge(x,y);
+const zoneStatus=z=>z===-2?'outside':z===-1||state.annexed.has(z)?'owned':zoneNeighbors[z].has(-1)||[...zoneNeighbors[z]].some(n=>state.annexed.has(n))?'frontier':'waiting';
+const state={trees:[],selectedId:null,cleared:0,annexed:new Set([-1]),n:0,paused:false,log:[],eventSeq:0};
+let ground=null,frame=0,lastFrame=0,lastDraw=0,acc=0,W=0,H=0,dpr=1,tw=0,k=0,cx=0,topY=0,scale=1;
+const metrics={frames:0,spriteBuilds:0,acceptedHits:0};
+const isBusy=t=>t.phase==='falling'||t.phase==='cleared';
+const tooYoung=t=>t.phase==='growing'&&t.growth<STRIKE_MIN;
+const canStrike=t=>!!t&&!state.paused&&!isBusy(t)&&!tooYoung(t)&&t.cooldown<=0&&zoneStatus(t.slot)!=='waiting';
+const stageLabel=t=>t.phase==='growing'?stageOf(t.growth)[2]:phaseNames[t.phase];
+const speak=text=>{if(live.textContent!==text)live.textContent=text};
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const cellTitle=c=>'ABCDEFGH'[c.x]+(c.y+1);
+
+/* Every in-county cell belongs to the Bourbon core or one of ten connected tree parcels. */
+const cells=[];
+for(let y=0;y<GRID;y++)for(let x=0;x<GRID;x++){
+  const el=document.createElement('i');el.style.background=css(mix(tileColor(terrainTone(x,y)),[243,239,230],.5));mini.appendChild(el);cells.push(el);
+}
+let nextTreeRandom=mulberry32(WORLD);
+function occupied(exceptId){return state.trees.filter(t=>t.id!==exceptId).map(t=>t.cell)}
+function allocateCell(slot,seed,exceptId){
+  const taken=occupied(exceptId),options=zoneCells[slot].filter(c=>!taken.some(p=>p.x===c.x&&p.y===c.y));
+  if(!options.length)throw new Error('Tree parcel has no free county cell: '+slot);
+  const previous=state.trees[slot]?.cell;
+  const sorted=options.slice().sort((a,b)=>hash2(a.x,a.y,seed)-hash2(b.x,b.y,seed));
+  return sorted.find(c=>!previous||c.x!==previous.x||c.y!==previous.y)||sorted[0];
+}
+function createTree(seed,cell,id,slot){
+  const model=generateTree(seed,cell);model.damage=0;model.gb=G0;
+  return {id,slot,model,seed,cell,phase:'growing',growth:G0,hits:0,elapsed:0,cooldown:0,shake:0,stageKey:stageOf(G0)[1],sprite:null,shadow:null,spriteKey:'',spriteGb:G0,particles:[],direction:cell.x>=cell.y?-1:1,hover:false};
+}
+function spawn(slot,exceptId=null){
+  const seed=10000+Math.floor(nextTreeRandom()*90000),cell=allocateCell(slot,seed,exceptId),t=createTree(seed,cell,state.eventSeq++,slot);
+  state.trees[slot]=t;
+  if(state.selectedId===null||state.selectedId===exceptId)state.selectedId=t.id;
+  t.spriteKey='';updateInterface();return t;
+}
+function resetWorld(){cancelGestures();nextTreeRandom=mulberry32(WORLD);state.trees=[];state.selectedId=null;state.cleared=0;state.annexed=new Set([-1]);state.n=0;state.log=[];state.eventSeq=0;acc=0;state.paused=false;for(let slot=0;slot<POPULATION;slot++)spawn(slot);if(k){cacheGround();draw()}}
+function selected(){return state.trees.find(t=>t.id===state.selectedId)||state.trees[0]}
+function choose(id,{log=true,announce=true}={}){
+  const t=state.trees.find(x=>x.id===id);if(!t)return false;
+  state.selectedId=id;updateInterface();
+  if(log&&TEST)state.log.push([state.n,'select',id]);
+  if(announce)speak('Selected '+t.model.S.name+' at '+cellTitle(t.cell)+'. '+stageLabel(t)+'.');
+  draw();return true;
+}
+function makeSprites(t){
+  const g=bucketOf(t.growth),key=t.id+'|'+t.model.damage+'|'+g+'|'+k+'|'+dpr;
+  if(t.spriteKey===key)return;
+  t.model.gb=g;const kk=k*scaleOf(g);t.sprite=renderSprite(t.model,kk,dpr);t.shadow=renderShadow(t.model,kk,dpr);
+  t.spriteGb=g;t.spriteKey=key;metrics.spriteBuilds++;drawThumb(t);
+}
+function drawThumb(t){
+  const el=$('treeThumb'+t.slot),s=t.sprite;if(!el||!s)return;
+  const ratio=Math.min(2,window.devicePixelRatio||1);el.width=44*ratio;el.height=44*ratio;
+  const c=el.getContext('2d');c.clearRect(0,0,el.width,el.height);
+  const f=.55,sc=Math.min(el.width*f/s.aw,el.height*f/s.ah),dw=s.aw*sc,dh=s.ah*sc;
+  c.drawImage(s.cv,(el.width-dw)/2,el.height-dh,dw,dh);
+}
+const corner=(i,j)=>[cx+(i-j)*tw/2,topY+(i+j)*tw/4];
+function treeBase(t){return corner(t.cell.x+.5,t.cell.y+.5)}
+function treeRect(t){const [bx,by]=treeBase(t),s=t.sprite,d=scaleOf(t.growth)/scaleOf(t.spriteGb);return{x:bx-s.ox*d,y:by-s.oy*d,w:s.w*d,h:s.h*d,d}}
+
+/* Keep terrain drawing, painter's geometry, palettes and seed noise from the prior increment. */
+function drawGround(){
+  const c=ctx,T=tw,slab=SLAB*T,L=corner(0,GRID),B=corner(GRID,GRID),Rr=corner(GRID,0),Tp=corner(0,0);
+  let g=c.createLinearGradient(0,L[1],0,L[1]+slab);g.addColorStop(0,'#8b6c47');g.addColorStop(1,'#5e4630');c.fillStyle=g;c.beginPath();c.moveTo(...L);c.lineTo(...B);c.lineTo(B[0],B[1]+slab);c.lineTo(L[0],L[1]+slab);c.closePath();c.fill();
+  g=c.createLinearGradient(0,Rr[1],0,Rr[1]+slab);g.addColorStop(0,'#6f5236');g.addColorStop(1,'#493626');c.fillStyle=g;c.beginPath();c.moveTo(...B);c.lineTo(...Rr);c.lineTo(Rr[0],Rr[1]+slab);c.lineTo(B[0],B[1]+slab);c.closePath();c.fill();
+  c.fillStyle='#5d6b2b';c.beginPath();c.moveTo(...Tp);c.lineTo(...Rr);c.lineTo(...B);c.lineTo(...L);c.closePath();c.fill();
+  const gap=.018;
+  for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++){
+    const a=corner(i+gap,j+gap),b=corner(i+1-gap,j+gap),d=corner(i+1-gap,j+1-gap),e=corner(i+gap,j+1-gap);
+    const zone=zoneMap[j][i],status=zoneStatus(zone),base=tileColor(terrainTone(i,j));
+    c.fillStyle=zone===-2?'#26302a':status==='owned'?css(mix(base,[136,180,103],.48)):status==='frontier'?css(mix(base,[217,177,91],.46)):css(mix(base,[124,126,105],.48));
+    c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.closePath();c.fill();
+    if(zone===-2)continue;
+    c.lineWidth=Math.max(1,T*.012);c.lineCap='round';c.strokeStyle='rgba(255,255,225,.32)';c.beginPath();c.moveTo(...e);c.lineTo(...a);c.lineTo(...b);c.stroke();
+    c.strokeStyle='rgba(52,64,18,.30)';c.beginPath();c.moveTo(...b);c.lineTo(...d);c.lineTo(...e);c.stroke();
+    for(let n=0;n<7;n++){
+      const u=.12+.76*hash2(i*7+n,j*13,WORLD^0x51),v=.12+.76*hash2(i*11,j*5+n,WORLD^0x77),q=hash2(i+n*31,j+n*17,WORLD^0x99),[x,y]=corner(i+u,j+v);
+      if(q<.42){c.strokeStyle='rgba(58,92,28,.55)';c.lineWidth=Math.max(.8,T*.008);c.beginPath();c.moveTo(x-T*.012,y);c.lineTo(x-T*.018,y-T*.03);c.moveTo(x,y);c.lineTo(x,y-T*.04);c.moveTo(x+T*.012,y);c.lineTo(x+T*.02,y-T*.03);c.stroke()}
+      else if(q<.68){c.fillStyle='rgba(70,72,50,.35)';c.beginPath();c.ellipse(x+1,y+1,T*.014,T*.007,0,0,TAU);c.fill();c.fillStyle='#c3c0ad';c.beginPath();c.ellipse(x,y,T*.014,T*.007,0,0,TAU);c.fill()}
+      else{c.fillStyle='rgba(226,214,140,.22)';c.beginPath();c.ellipse(x,y,T*.06,T*.03,0,0,TAU);c.fill()}
+    }
+  }
+}
+function cacheGround(){drawGround();ground=mk(canvas.width,canvas.height);ground.getContext('2d').drawImage(canvas,0,0)}
+function sceneBounds(){
+  const half=GRID*TILE_M/2;let minX=-half,maxX=half,minY=0,maxY=GRID*TILE_M*.5+SLAB*TILE_M;
+  for(const t of state.trees){const p=P((t.cell.x+.5)*TILE_M,(t.cell.y+.5)*TILE_M,0,1),s=t.model;
+    for(const it of s.items){const [x,y]=P(it.x,it.y,it.z,1),r=it.br*.78;minX=Math.min(minX,p[0]+x-r);maxX=Math.max(maxX,p[0]+x+r);minY=Math.min(minY,p[1]+y-r);maxY=Math.max(maxY,p[1]+y+r)}
+  }
+  return{minX,maxX,minY,maxY};
+}
+function layout(){
+  const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));
+  const bounds=sceneBounds(),padX=18,padTop=42,padBottom=14,bw=bounds.maxX-bounds.minX,bh=bounds.maxY-bounds.minY;
+  k=Math.max(.1,Math.min((W-padX*2)/bw,(H-padTop-padBottom)/bh));tw=k*TILE_M;scale=1;
+  cx=(W-bw*k)/2-bounds.minX*k;topY=padTop+(H-padTop-padBottom-bh*k)/2-bounds.minY*k;
+  for(const t of state.trees)t.spriteKey='';ctx.setTransform(dpr,0,0,dpr,0,0);cacheGround();draw();
+}
+function hitTree(px,py,t,rad=8){
+  if(!t||isBusy(t)||!t.sprite)return false;
+  const r=treeRect(t),d=r.d,ix=Math.round((px-r.x)/d*dpr),iy=Math.round((py-r.y)/d*dpr),rr=Math.max(1,Math.round(rad/d*dpr)),st=Math.max(1,Math.round(rr/2)),s=t.sprite;
+  const sample=(x,y)=>x>=0&&y>=0&&x<s.aw&&y<s.ah&&s.alpha[y*s.aw+x]>40;
+  if(sample(ix,iy))return true;
+  for(let dy=-rr;dy<=rr;dy+=st)for(let dx=-rr;dx<=rr;dx+=st)if(dx*dx+dy*dy<=rr*rr&&sample(ix+dx,iy+dy))return true;
+  return false;
+}
+function pickTreeAt(x,y,type='mouse'){
+  const r=canvas.getBoundingClientRect(),px=(x-r.left)*W/Math.max(1,r.width),py=(y-r.top)*H/Math.max(1,r.height),radius=type==='touch'?18:8;
+  const top=[...state.trees].sort((a,b)=>(b.cell.x+b.cell.y)-(a.cell.x+a.cell.y));
+  return top.find(t=>hitTree(px,py,t,radius))||null;
+}
+function drawStump(t,bx,by){const sc=scaleOf(t.growth),r=Math.max(2,t.model.radAt(0)*k*sc*.7071),h=Math.max(3,.55*k*sc);ctx.fillStyle=t.model.S.bark[2];ctx.beginPath();ctx.ellipse(bx,by,r*1.3,r*.5,0,0,TAU);ctx.fill();ctx.fillStyle=t.model.S.bark[1];ctx.fillRect(bx-r,by-h,r*2,h);ctx.fillStyle='#d3b07b';ctx.beginPath();ctx.ellipse(bx,by-h,r,r*.5,0,0,TAU);ctx.fill();ctx.strokeStyle='#85633f';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(bx,by-h,r*.65,r*.30,0,0,TAU);ctx.stroke()}
+function draw(){
+  if(!state.trees.length||!k)return;
+  for(const t of state.trees)makeSprites(t);
+  metrics.frames++;lastDraw=performance.now();const c=ctx,rm=reducedMotion(),sort=[...state.trees].sort((a,b)=>(a.cell.x+a.cell.y)-(b.cell.x+b.cell.y));
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);if(ground)c.drawImage(ground,0,0);c.setTransform(dpr,0,0,dpr,0,0);
+  const [townX,townY]=corner(SITES[0].x+.5,SITES[0].y+.5);c.save();c.fillStyle='#f5edda';c.strokeStyle='#385a3a';c.lineWidth=2;c.beginPath();c.arc(townX,townY,8,0,TAU);c.fill();c.stroke();c.fillStyle='#24402c';c.font='bold 11px system-ui';c.textAlign='center';c.fillText('BOURBON',townX,townY+25);c.restore();
+  const Tp=corner(0,0),Rr=corner(GRID,0),B=corner(GRID,GRID),L=corner(0,GRID);
+  for(const t of sort){
+    const [bx,by]=treeBase(t),s=t.sprite,ds=scaleOf(t.growth)/scaleOf(t.spriteGb),fall=t.phase==='falling',fade=fall?1-sstep(.82,1.18,t.elapsed):1;
+    c.save();c.beginPath();c.moveTo(...Tp);c.lineTo(...Rr);c.lineTo(...B);c.lineTo(...L);c.closePath();c.clip();c.globalAlpha=.25*fade;c.translate(bx,by);
+    if(fall&&!rm){const f=clamp(t.elapsed/.9,0,1);c.rotate(t.direction*f*.35);c.scale(1+f*.25,1-f*.3)}c.scale(ds,ds);c.drawImage(t.shadow.cv,-t.shadow.ox,-t.shadow.oy,t.shadow.w,t.shadow.h);c.restore();
+  }
+  for(const t of sort){
+    const [bx,by]=treeBase(t),s=t.sprite,ds=scaleOf(t.growth)/scaleOf(t.spriteGb),rm2=rm;
+    if(t.phase!=='cleared'){
+      c.save();c.translate(bx,by);
+      if(t.phase==='falling'){c.globalAlpha=rm2?1-clamp(t.elapsed/.18,0,1):1-sstep(.82,1.18,t.elapsed);if(!rm2)c.rotate(t.direction*Math.pow(clamp(t.elapsed/.9,0,1),2)*Math.PI*.48)}
+      else if(t.shake>0&&!rm2)c.rotate(Math.sin(t.shake*65)*.022*t.shake/.23);
+      c.scale(ds,ds);c.drawImage(s.cv,-s.ox,-s.oy,s.w,s.h);c.restore();
+    }
+    if(isBusy(t))drawStump(t,bx,by);
+    for(const p of t.particles){const age=p.age,life=1-age/p.life;c.save();c.globalAlpha=Math.max(0,life);c.translate(bx+(p.x+p.vx*age)*k,by+(p.y+p.vy*age+3*age*age)*k);c.rotate(p.angle+p.spin*age);c.fillStyle=p.color;
+      if(p.branch){c.strokeStyle=t.model.S.bark[1];c.lineWidth=Math.max(1,k*.07);c.beginPath();c.moveTo(-k*.45,0);c.lineTo(k*.45,0);c.moveTo(0,0);c.lineTo(k*.2,-k*.25);c.stroke();c.beginPath();c.ellipse(k*.2,-k*.25,k*.28,k*.12,0,0,TAU);c.fill()}
+      else c.fillRect(-p.size*k/2,-p.size*k/2,p.size*k,p.size*k*.55);c.restore();
+    }
+    c.save();c.fillStyle=zoneStatus(t.slot)==='frontier'?'#9a6819':'#294c32';c.fillRect(bx+5,by-14,23,17);c.fillStyle='#fff';c.font='bold 11px system-ui';c.textAlign='center';c.fillText(SLOT[t.slot],bx+16.5,by-2);c.restore();
+    if(t.id===state.selectedId){c.save();c.strokeStyle=zoneStatus(t.slot)==='frontier'?'rgba(154,104,25,.95)':'rgba(49,75,31,.82)';c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.ellipse(bx,by-2,Math.max(22,t.model.radAt(0)*k*1.25),Math.max(12,t.model.radAt(0)*k*.68),0,0,TAU);c.stroke();c.restore()}
+  }
+  updateTicker();
+}
+function describe(t){return SLOT[t.slot]+' · '+t.model.S.name+', '+stageLabel(t).toLowerCase()+', at '+cellTitle(t.cell)}
+function updateInterface(){
+  const s=selected();if(!s)return;
+  for(const t of state.trees){
+    const button=$('pick'+t.slot),name=$('treeName'+t.slot),meta=$('treeMeta'+t.slot);
+    const status=zoneStatus(t.slot);
+    button.setAttribute('aria-pressed',String(t.id===state.selectedId));
+    button.setAttribute('aria-label','Select tree '+SLOT[t.slot]+': '+t.model.S.name+', parcel '+status+', '+stageLabel(t).toLowerCase()+', '+Math.floor(t.growth*100)+' percent grown, '+(3-t.hits)+' strikes remaining, at '+cellTitle(t.cell));
+    button.dataset.status=status;name.textContent=t.model.S.name;meta.textContent=status+' · '+Math.floor(t.growth*100)+'%';
+    const buttonLabel='Tree '+SLOT[t.slot]+': '+describe(t);button.title=buttonLabel;
+  }
+  $('condition').textContent=stageLabel(s);$('hitCount').textContent=s.hits+' / '+HITS+' strikes';$('actionHint').textContent=hint(s);
+  const growText=s.phase==='cleared'?'Next tree in '+Math.max(0,RESPAWN_SEC-s.elapsed).toFixed(1)+' s':s.phase==='falling'?'Falling':s.phase==='growing'&&s.growth<1?Math.floor(s.growth*100)+'% grown · full in '+fmt((1-s.growth)*GROW_SEC):s.phase==='growing'?'100% · full grown':Math.floor(s.growth*100)+'% · growth halted';
+  $('growText').textContent=growText;$('growBar').style.width=(s.phase==='cleared'?clamp(s.elapsed/RESPAWN_SEC,0,1):s.growth)*100+'%';$('growTrack').setAttribute('aria-label','Growth for Tree '+SLOT[s.slot]);$('growTrack').setAttribute('aria-valuenow',String(Math.floor(s.growth*100)));
+  $('panel').dataset.phase=s.phase;
+  const chop=$('chop'),waiting=zoneStatus(s.slot)==='waiting',blocked=state.paused||tooYoung(s)||isBusy(s)||waiting;
+  chop.setAttribute('aria-disabled',String(blocked));chop.disabled=false;chop.setAttribute('aria-label',state.paused?'Game paused':waiting?'Parcel not yet on the frontier: '+describe(s):tooYoung(s)?'Too young to fell: '+describe(s):isBusy(s)?'Tree is '+stageLabel(s).toLowerCase()+': '+describe(s):'Strike selected tree: '+describe(s));
+  $('chopText').textContent=state.paused?'Paused':waiting?'Beyond frontier':tooYoung(s)?'Too young':isBusy(s)?'Stand clear':'Strike tree';
+  $('clearedCount').textContent=String(state.cleared);$('annexedCount').textContent=(state.annexed.size-1)+' / 10 parcels annexed';$('worldLabel').textContent='10 trees · '+(state.annexed.size-1)+'/10 annexed';
+  canvas.setAttribute('aria-label','Ten trees in county parcels around Bourbon. '+(state.annexed.size-1)+' of 10 parcels annexed. Selected: '+describe(s)+'. Use the numbered tree buttons below to select, then Strike tree to act.');
+  $('app').classList.toggle('paused',state.paused);$('pause').setAttribute('aria-pressed',String(state.paused));$('pauseText').textContent=state.paused?'Resume':'Pause';
+  for(let y=0;y<GRID;y++)for(let x=0;x<GRID;x++){const el=cells[y*GRID+x],z=zoneMap[y][x],status=zoneStatus(z);el.classList.remove('mark-tree','core','owned','frontier','waiting','outside');el.classList.add(status);if(z===-1)el.classList.add('core');el.dataset.tree='';el.title=status+' parcel '+(z<0?'Bourbon':SLOT[z])+' · '+(elevationIsMeasured?Math.round(elevationAtCell(x,y))+' m':'estimated relief')}
+  for(const t of state.trees){const i=cells[t.cell.y*GRID+t.cell.x];if(i){i.classList.add('mark-tree');i.dataset.tree=String(t.slot+1)}}
+  if(dialog.open)updateDetails();
+  updateTicker();
+}
+function hint(t){
+  if(state.paused)return'Game paused. Resume to continue growing trees.';
+  if(zoneStatus(t.slot)==='waiting')return'This parcel does not yet touch Bourbon or held land. Select a gold frontier parcel.';
+  if(zoneStatus(t.slot)==='owned'&&t.hits===0)return'Annexed parcel. Its tree can grow again or be cleared for the visit tally.';
+  if(t.phase==='growing'){const s=stageOf(t.growth)[1];return s==='sapling'?'A sapling. Let it root before striking.':s==='mature'?HITS+' strikes to fell this tree.':'Still growing. Fell it now in '+HITS+' strikes or let it mature.'}
+  const left=HITS-t.hits;return{damaged:'A notch in the trunk. '+left+' more '+(left===1?'strike.':'strikes.'),critical:'One more strike. Watch the branches give way.',falling:'The tree is coming down.',cleared:'A fresh stump. Its new sapling will grow in another cell.'}[t.phase]||'';
+}
+let ticker='';
+function updateTicker(){
+  const value=state.trees.map(t=>Math.floor(t.growth*100)+'/'+stageLabel(t)+'/'+t.phase+'/'+t.elapsed.toFixed(1)).join('|');
+  if(value===ticker)return;ticker=value;
+  for(const t of state.trees){$('treeMeta'+t.slot).textContent=zoneStatus(t.slot)+' · '+Math.floor(t.growth*100)+'%';$('pick'+t.slot).setAttribute('aria-label','Select tree '+SLOT[t.slot]+': '+t.model.S.name+', parcel '+zoneStatus(t.slot)+', '+stageLabel(t).toLowerCase()+', '+Math.floor(t.growth*100)+' percent grown, '+(3-t.hits)+' strikes remaining, at '+cellTitle(t.cell))}
+  for(const t of state.trees){const el=cells[t.cell.y*GRID+t.cell.x];if(el)el.style.setProperty('--g',scaleOf(t.growth).toFixed(3))}
+  const s=selected();if(!s)return;
+  const text=s.phase==='cleared'?'Next tree in '+Math.max(0,RESPAWN_SEC-s.elapsed).toFixed(1)+' s':s.phase==='falling'?'Falling':s.phase==='growing'&&s.growth<1?Math.floor(s.growth*100)+'% grown · full in '+fmt((1-s.growth)*GROW_SEC):s.phase==='growing'?'100% · full grown':Math.floor(s.growth*100)+'% · growth halted';
+  $('growText').textContent=text;$('growBar').style.width=(s.phase==='cleared'?clamp(s.elapsed/RESPAWN_SEC,0,1):s.growth)*100+'%';$('growTrack').setAttribute('aria-valuenow',String(Math.floor(s.growth*100)));
+}
+function updateDetails(){
+  for(const t of state.trees){const p=t.slot;$('detailName'+p).textContent='Tree '+SLOT[p]+' · '+t.model.S.name;$('detailLatin'+p).textContent=t.model.S.latin;$('detailZone'+p).textContent=zoneStatus(p);$('detailStage'+p).textContent=stageLabel(t);$('detailSeed'+p).textContent='#'+t.seed;$('detailHeight'+p).textContent=(t.model.H*scaleOf(t.growth)).toFixed(1)+' / '+t.model.H.toFixed(1)+' m';$('detailCell'+p).textContent=cellTitle(t.cell);$('detailElevation'+p).textContent=(elevationIsMeasured?'':'~')+Math.round(elevationAtCell(t.cell.x,t.cell.y))+' m'+(elevationIsMeasured?' · DEM sample':' · illustrative')}
+  $('elevationNote').textContent=elevationIsMeasured?'DEM samples at county parcel centers':'USGS Bourbon point: 942.16 ft · other relief illustrative';
+  $('sourceNote').textContent='County outline: OpenStreetMap relation '+COUNTY.relation+', '+COUNTY.snapshot.slice(0,10)+'. Bourbon elevation: '+COUNTY.elevation.source+'.'+(elevationIsMeasured?' Parcel DEM: '+COUNTY.demSource.file+'.':'');
+  $('forestSeed').textContent='#'+WORLD;$('sound').textContent=sound.on?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(sound.on));$('motion').checked=reducedMotion();
+}
+let reducedMotionOverride=null;
+function reducedMotion(){return reducedMotionOverride===true||(reducedMotionOverride===null&&!!(motionQuery&&motionQuery.matches))}
+const motionQuery=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+function burst(t,impact=false){
+  if(reducedMotion())return;
+  const rng=mulberry32(t.seed^(t.hits*1031)^(impact?931:0)),sc=scaleOf(t.growth);
+  for(let i=0;i<(impact?18:12);i++){const branch=!impact&&i<2;t.particles.push({x:0,y:branch?-t.model.H*sc*.612*.48:-.55*sc,vx:(rng()-.5)*(impact?5:3)*sc,vy:-.5-rng()*2,age:0,life:.45+rng()*.5,size:(.06+rng()*.13)*(.5+.5*sc),angle:rng()*TAU,spin:(rng()-.5)*12,branch,color:branch?t.model.S.leaf[1]:['#b68b53','#dac195','#795336'][i%3]})}
+  t.particles=t.particles.slice(-24);
+}
+const sound=(()=>{
+  let enabled=false,ac=null;function tone(freq,duration,type,gain,delay=0){if(!enabled||!ac||ac.state!=='running')return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,freq*.35),t+duration);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+duration);o.onended=()=>{o.disconnect();g.disconnect()}}
+  return{get on(){return enabled},async toggle(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('sound').textContent='Sound unavailable';return}if(!ac)ac=new AC();enabled=!enabled;if(enabled)await ac.resume();$('sound').textContent=enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(enabled));}catch{enabled=false;$('sound').textContent='Sound unavailable';$('sound').setAttribute('aria-pressed','false')}},chop(){tone(240,.08,'triangle',.18);tone(95,.12,'sawtooth',.035)},fall(){tone(150,.25,'sawtooth',.025)},land(){tone(65,.3,'triangle',.2)},root(){tone(520,.12,'sine',.04)}};
+})();
+function strike(t,{log=true,announce=true}={}){
+  if(!canStrike(t))return false;
+  if(log&&TEST)state.log.push([state.n,'strike',t.id]);
+  t.hits++;metrics.acceptedHits++;t.cooldown=COOLDOWN_SEC;t.shake=.23;
+  t.phase=t.hits>=HITS?'falling':t.hits>=HITS-1?'critical':'damaged';t.model.damage=t.phase==='damaged'?1:2;t.elapsed=0;t.hover=false;
+  burst(t);sound.chop();if(t.phase==='falling')sound.fall();updateInterface();if(announce)speak(t.model.S.name+': '+stageLabel(t)+'. '+Math.max(0,HITS-t.hits)+' strikes remaining.');draw();return true;
+}
+function applyCommand(command,{record=true}={}){
+  if(!command||!['select','strike'].includes(command.type)||!Number.isInteger(command.targetId))return{accepted:false,reason:'invalid-command'};
+  const t=state.trees.find(x=>x.id===command.targetId);if(!t)return{accepted:false,reason:'stale-target'};
+  if(command.type==='select')return{accepted:choose(t.id,{log:record,announce:true})};
+  return{accepted:strike(t,{log:record})};
+}
+function update(dt){
+  state.n++;
+  for(const t of state.trees){t.cooldown=Math.max(0,t.cooldown-dt);t.shake=Math.max(0,t.shake-dt);for(const p of t.particles)p.age+=dt;t.particles=t.particles.filter(p=>p.age<p.life);
+    if(t.phase==='growing'&&t.growth<1){t.growth=Math.min(1,t.growth+dt/GROW_SEC);const s=stageOf(t.growth);if(s[1]!==t.stageKey){t.stageKey=s[1];updateInterface();sound.root();speak(t.model.S.name+' is now '+s[2].toLowerCase()+'.')}}
+    else if(t.phase==='falling'||t.phase==='cleared'){
+      t.elapsed+=dt;
+      if(t.phase==='falling'&&t.elapsed>=FALL_SEC){t.phase='cleared';t.elapsed=0;state.cleared++;const newParcel=!state.annexed.has(t.slot)&&zoneStatus(t.slot)==='frontier';if(newParcel){state.annexed.add(t.slot);if(k)cacheGround()}burst(t,true);sound.land();updateInterface();speak(t.model.S.name+' cleared. '+(newParcel?'Parcel '+SLOT[t.slot]+' annexed. ':'')+(state.annexed.size-1)+' of 10 parcels held.')}
+      else if(t.phase==='cleared'&&t.elapsed>=RESPAWN_SEC){const slot=t.slot,old=t.id,oldCell=t.cell,next=spawn(slot,old);if(state.selectedId===old)state.selectedId=next.id;updateInterface();layout();speak('A '+next.model.S.name.toLowerCase()+' sapling roots at '+cellTitle(next.cell)+'. Previous tree was at '+cellTitle(oldCell)+'.')}
+    }
+  }
+}
+function advance(sec){if(!Number.isFinite(sec)||sec<0||sec>86400)throw new RangeError('Clock step must be finite, nonnegative, and at most 24 hours');acc+=sec;while(acc>=FIXED-1e-9){acc-=FIXED;update(FIXED)}}
+function animating(){return!TEST&&!state.paused&&!document.hidden&&state.trees.some(t=>isBusy(t)||t.shake>0||t.cooldown>0||t.particles.length>0||(t.phase==='growing'&&t.growth<1))}
+function schedule(){if(!frame&&animating()){lastFrame=performance.now();frame=requestAnimationFrame(tick)}}
+function tick(now){frame=0;if(document.hidden||state.paused)return;const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now;advance(dt);const active=state.trees.some(t=>t.phase!=='growing'||t.shake>0||t.particles.length>0||t.cooldown>0);if(active||now-lastDraw>66)draw();if(animating())frame=requestAnimationFrame(tick);else draw()}
+function stepManual(ms){if(!TEST)throw new Error('test seam is disabled');if(!Number.isFinite(ms)||ms<0||ms>86400000)throw new RangeError('step must be finite, nonnegative, and ≤ 24 hours');advance(ms/1000);draw();return sim()}
+function simTree(t){return{id:t.id,slot:t.slot,seed:t.seed,species:t.model.key,cell:{...t.cell},phase:t.phase,stage:stageOf(t.growth)[1],growth:+t.growth.toFixed(6),hits:t.hits,cooldown:+t.cooldown.toFixed(6),elapsed:+t.elapsed.toFixed(6),damage:t.model.damage}}
+function sim(){return{world:WORLD,selectedId:state.selectedId,cleared:state.cleared,annexed:[...state.annexed].sort((a,b)=>a-b),n:state.n,trees:state.trees.map(simTree)}}
+function snapshot(){return{version:VERSION,...sim(),zones:zoneMap.map(row=>row.slice()),frontier:state.trees.filter(t=>zoneStatus(t.slot)==='frontier').map(t=>t.slot),elevation:{source:COUNTY.elevation.source,measuredGrid:elevationIsMeasured,bourbonFeet:COUNTY.elevation.feet},timeRemainder:+acc.toFixed(6),paused:state.paused,metrics:{...metrics},viewport:{width:W,height:H,dpr},config:{GRID,POPULATION,HITS,GROW_SEC,RESPAWN_SEC,FALL_SEC,COOLDOWN_SEC,STRIKE_MIN,FIXED,STAGES:STAGES.map(x=>[x[1],x[0]])}}}
+function eventLog(){return{v:2,world:WORLD,n:state.n,remainder:+acc.toFixed(9),selectedId:state.selectedId,events:state.log.map(e=>e.slice())}}
+function replay(log){if(!TEST)throw new Error('test seam is disabled');if(!log||log.v!==2||log.world!==WORLD||!Number.isSafeInteger(log.n)||!Array.isArray(log.events)||log.events.length>100000)throw new Error('replay log is incompatible');resetWorld();
+  for(const [n,type,id]of log.events){if(!Number.isInteger(n)||n<0||n>log.n||!Number.isInteger(id))throw new Error('replay event is invalid');while(state.n<n)update(FIXED);if(type==='strike')strike(state.trees.find(t=>t.id===id),{log:false,announce:false});else if(type==='select')choose(id,{log:false,announce:false});else throw new Error('replay event type is invalid')}
+  while(state.n<log.n)update(FIXED);acc=clamp(Number(log.remainder)||0,0,FIXED-1e-9);choose(log.selectedId,{log:false,announce:false});draw();return sim();
+}
+
+function inputAtPointer(t,px,py,{log=true}={}){
+  if(!t)return false;if(t.id!==state.selectedId){choose(t.id,{log,announce:true});return true}return applyCommand({type:'strike',targetId:t.id},{record:log}).accepted;
+}
+let canvasGesture=null,buttonGesture=null;
+function cancelGestures(){if(canvasGesture)canvasGesture.cancelled=true;if(buttonGesture)buttonGesture.cancelled=true}
+canvas.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0||state.paused){canvasGesture=null;return}
+  const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)*W/Math.max(1,r.width),py=(e.clientY-r.top)*H/Math.max(1,r.height),t=pickTreeAt(e.clientX,e.clientY,e.pointerType);
+  canvasGesture={id:t?.id??null,pointerId:e.pointerId,x:e.clientX,y:e.clientY,cancelled:!t};
+});
+canvas.addEventListener('pointermove',e=>{if(canvasGesture&&canvasGesture.pointerId===e.pointerId&&Math.hypot(e.clientX-canvasGesture.x,e.clientY-canvasGesture.y)>10)canvasGesture.cancelled=true});
+canvas.addEventListener('pointercancel',()=>{if(canvasGesture)canvasGesture.cancelled=true});
+canvas.addEventListener('click',e=>{const g=canvasGesture;canvasGesture=null;if(!g||g.cancelled||g.id==null||e.detail>1||Math.hypot(e.clientX-g.x,e.clientY-g.y)>10)return;const t=state.trees.find(x=>x.id===g.id);if(t)inputAtPointer(t,e.clientX,e.clientY)});
+canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&canvasGesture)canvasGesture.cancelled=true});
+for(let tslot=0;tslot<POPULATION;tslot++)$('pick'+tslot).addEventListener('click',()=>choose(state.trees[tslot].id));
+$('chop').addEventListener('pointerdown',e=>{buttonGesture={id:state.selectedId,pointerId:e.pointerId,x:e.clientX,y:e.clientY,allowed:e.isPrimary&&e.button===0&&!state.paused,cancelled:false}});
+$('chop').addEventListener('pointermove',e=>{if(buttonGesture&&buttonGesture.pointerId===e.pointerId&&Math.hypot(e.clientX-buttonGesture.x,e.clientY-buttonGesture.y)>10)buttonGesture.cancelled=true});
+$('chop').addEventListener('pointercancel',()=>{if(buttonGesture)buttonGesture.cancelled=true});
+$('chop').addEventListener('click',e=>{const g=buttonGesture;buttonGesture=null;if(document.hidden||state.paused||e.detail>1||g&&(!g.allowed||g.cancelled||g.id!==state.selectedId))return;applyCommand({type:'strike',targetId:g?g.id:state.selectedId})});
+$('chop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.repeat){e.preventDefault();return}buttonGesture={id:state.selectedId,allowed:!state.paused,cancelled:false}}});
+for(let i=0;i<POPULATION;i++)$('pick'+i).addEventListener('keydown',e=>{
+  if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?POPULATION-1:(i+(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1)+POPULATION)%POPULATION;choose(state.trees[next].id);$('pick'+next).focus();
+});
+document.addEventListener('keydown',e=>{if(dialog.open&&e.key==='Escape'){e.preventDefault();closeDialog()}});
+function setPaused(value){state.paused=!!value;cancelGestures();updateInterface();if(state.paused){cancelAnimationFrame(frame);frame=0}else schedule();speak(state.paused?'Forest paused. Growth resumes when you unpause.':'Forest resumed.')}
+$('pause').addEventListener('click',()=>setPaused(!state.paused));
+function openDialog(){updateDetails();if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');dialog.classList.add('fallback-open');document.querySelector('main').inert=true}cancelGestures();$('closeDetails').focus()}
+function closeDialog(){if(typeof dialog.close==='function'&&dialog.open)dialog.close();else dialog.removeAttribute('open');dialog.classList.remove('fallback-open');document.querySelector('main').inert=false;$('menu').focus()}
+$('menu').addEventListener('click',openDialog);$('closeDetails').addEventListener('click',closeDialog);
+dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closeDialog()});
+dialog.addEventListener('close',()=>{if(!dialog.classList.contains('fallback-open'))$('menu').focus()});
+$('sound').addEventListener('click',()=>sound.toggle().then(updateDetails));
+$('motion').addEventListener('change',e=>{reducedMotionOverride=e.target.checked;if(reducedMotionOverride)for(const t of state.trees)t.particles=[];draw();schedule()});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{speak('Full screen is not available in this browser.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;cancelGestures()}else{draw();schedule()}});
+window.addEventListener('blur',cancelGestures);window.addEventListener('resize',layout);
+
+function domReady(){
+  $('replay').href='?seed='+WORLD;
+  if(typeof ResizeObserver==='function')new ResizeObserver(layout).observe(stage);
+  for(const t of state.trees)makeSprites(t);layout();updateInterface();updateDetails();schedule();
+}
+for(let slot=0;slot<POPULATION;slot++)spawn(slot);domReady();
+
+/* Opt-in test surfaces: deterministic world clock; versioned object identities. */
+if(DEBUG)Object.defineProperty(window,'RAVENWOOD_DEBUG',{value:Object.freeze({snapshot,sim,treeSignature:()=>JSON.stringify(state.trees.map(t=>({id:t.id,seed:t.seed,cell:t.cell,H:t.model.H,items:t.model.items}))),hitPoint:id=>{const t=state.trees.find(x=>x.id===id)||selected();if(!t)return null;const s=t.sprite,r=treeRect(t);for(let y=Math.floor(s.ah/2);y<s.ah;y+=2)for(let x=0;x<s.aw;x+=2)if(s.alpha[y*s.aw+x]>100)return[r.x+x/dpr*r.d,r.y+y/dpr*r.d];return null}})});
+if(TEST)Object.defineProperty(window,'RAVENWOOD_TEST',{value:Object.freeze({
+  step:stepManual,command:cmd=>applyCommand(cmd),select:id=>applyCommand({type:'select',targetId:id}),strike:id=>applyCommand({type:'strike',targetId:id}).accepted,
+  log:eventLog,reset:()=>{resetWorld();return sim()},replay,
+  setPause:setPaused,setMotion:value=>{reducedMotionOverride=!!value;if(value)for(const t of state.trees)t.particles=[];return sim()},
+  closeMenu:closeDialog,openMenu:openDialog,
+  treeIds:()=>state.trees.map(t=>t.id)
+})});
+
+})();
+</script>
+</body>
+</html>
