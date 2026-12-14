@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ravenwood Faire — A Woodland Playset</title>
+<title>Ravenwood Faire · 0.4.1</title>
 <meta name="description" content="A pocket-sized woodland in Bourbon, Crawford County. Grow a grove, open new parcels, and meet the Ravenwood friends.">
 <meta name="theme-color" content="#243626">
 <meta name="color-scheme" content="dark light">
@@ -93,7 +93,7 @@ dialog{color-scheme:light;color:var(--ink);width:min(680px,calc(100vw - 24px));m
 <button class="tree-choice" id="pick8" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">09</span><span class="tree-copy"><span class="tree-title" id="treeName8">Tree 09</span><span class="tree-meta" id="treeMeta8">Frontier</span></span></button>
 <button class="tree-choice" id="pick9" type="button" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight Home End"><span class="tree-number">10</span><span class="tree-copy"><span class="tree-title" id="treeName9">Tree 10</span><span class="tree-meta" id="treeMeta9">Frontier</span></span></button></div></section>
  </main>
- <footer class="app-footer"><span>RAVENWOOD FAIRE · HOUSE SIMULATOR 0.4.0</span><span class="save-state" id="saveState">Progress stays on this device</span></footer>
+ <footer class="app-footer"><span>RAVENWOOD FAIRE · HOUSE SIMULATOR 0.4.1</span><span class="save-state" id="saveState">Progress stays on this device</span></footer>
  <p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
  <dialog id="details" aria-labelledby="detailsTitle"><div class="dialog-scroll">
   <div class="dialog-head"><div><p class="eyebrow">THE RAVENWOOD FIELD GUIDE</p><h2 id="detailsTitle">A small forest, growing.</h2><p>Ten trees. Four species. A whole neighborhood to welcome.</p></div><button class="icon-button" id="closeDetails" type="button" aria-label="Close field guide">×</button></div>
@@ -632,7 +632,7 @@ const tileColor = r => r < .5 ? mix(G_HOLLOW, G_MID, r * 2) : mix(G_MID, G_RIDGE
 
 const COUNTY={"source":"OpenStreetMap / Geofabrik Missouri extract","snapshot":"2026-09-19T20:22:34Z","relation":1180505,"license":"ODbL 1.0","countyFips":"29055","boundary":[[-91.3098407,37.7327619],[-91.3094008,37.7436136],[-91.3094169,37.7500653],[-91.3094115,37.7580773],[-91.308918,37.7653547],[-91.3090039,37.7729706],[-91.3083549,37.7871892],[-91.3278437,37.7871657],[-91.344409,37.7875896],[-91.3667464,37.7881492],[-91.3911653,37.7883697],[-91.4376641,37.7888106],[-91.4744425,37.7889971],[-91.5002346,37.7888275],[-91.5288896,37.7889397],[-91.5248682,38.1523775],[-91.5346529,38.1522425],[-91.5351679,38.2109394],[-91.442814,38.2099952],[-91.4242746,38.2116138],[-91.4242316,38.2102649],[-91.3674547,38.2097255],[-91.3676321,38.2042636],[-91.3276361,38.2042379],[-91.2326378,38.2040475],[-91.1875887,38.2040599],[-91.1821013,38.2040614],[-91.1454695,38.2041814],[-91.1404973,38.2041686],[-91.1127609,38.2040969],[-91.0955415,38.2040983],[-91.0962178,38.1806944],[-91.0962434,38.1797528],[-91.0960194,38.1704726],[-91.0956931,38.15695],[-91.0945123,38.0050522],[-91.1005213,37.7399062],[-91.1463548,37.7409922],[-91.1470653,37.6973012],[-91.1534285,37.6973199],[-91.310499,37.7000912],[-91.3103832,37.70737],[-91.3103235,37.7111216],[-91.3100841,37.7218534],[-91.3099996,37.7256422],[-91.3098407,37.7327619]],"bourbon":[-91.2440329,38.1547698],"localBounds":[-91.40153289999999,38.066457299999996,-91.12153289999999,38.2234573],"elevation":{"source":"USGS EPQS / 3DEP dynamic elevation service","point":[-91.2440329,38.1547698],"feet":942.1640732660472,"meters":287.1716095314912,"resolutionMeters":1,"coverage":"Bourbon point only"}};
 /* Ravenwood Faire 0.2.0 — ten independent trees, Bourbon-centered county parcels. */
-const VERSION='0.4.0', POPULATION=10;
+const VERSION='0.4.1', POPULATION=10;
 const phaseNames={damaged:'Damaged',critical:'Critical',falling:'Timber!',cleared:'Cleared'};
 const stageOf=g=>STAGES.find(s=>g<s[0])||STAGES[STAGES.length-1];
 const scaleOf=g=>.16+.84*Math.pow(clamp(g,0,1),.8);
@@ -1301,7 +1301,7 @@ function setAmbience(value,{save=true}={}){
   $('ambience').setAttribute('aria-pressed',String(timeChoice==='night'));$('ambience').setAttribute('aria-label',timeChoice==='night'?'Switch to golden hour':'Switch to lantern hour');
   $('ambienceText').textContent=timeChoice==='night'?'Lantern hour':'Golden hour';if(save)savePreferences();
 }
-function savePreferences(){if(TEST)return;try{localStorage.setItem('ravenwood-faire-preferences-v1',JSON.stringify({guide:guideChoice,time:timeChoice,motion:reducedMotionOverride}))}catch{}}
+function savePreferences(){if(progressSession.mode!=='normal')return;try{localStorage.setItem('ravenwood-faire-preferences-v1',JSON.stringify({guide:guideChoice,time:timeChoice,motion:reducedMotionOverride}))}catch{}}
 function saveAndReport(){saveProgress();updateSaveLabel()}
 function updateSaveLabel(){
   const status=persistenceStatus(),el=$('saveState');if(!el)return;
@@ -1394,7 +1394,8 @@ function createFaire(env, saved=null){
   const maxStock=3000000, cap=n=>Math.max(0,Math.min(maxStock,n)), key=(x,y)=>y*env.grid+x;
   const buildingAt=(x,y)=>a.buildings.find(b=>b.x===x&&b.y===y);
   const treeAt=(x,y)=>env.trees().find(t=>t.cell.x===x&&t.cell.y===y);
-  const passable=(x,y)=>inside(x,y)&&env.status(env.zone(x,y))!=='waiting'&&!treeAt(x,y)&&!buildingAt(x,y);
+  const isHome=(x,y)=>x===home.x&&y===home.y;
+  const passable=(x,y)=>inside(x,y)&&env.status(env.zone(x,y))!=='waiting'&&!treeAt(x,y)&&(!buildingAt(x,y)||isHome(x,y));
   const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
   const adjacent=(x,y)=>dirs.map(([dx,dy])=>({x:x+dx,y:y+dy})).filter(p=>passable(p.x,p.y));
   function route(goals){
@@ -1403,7 +1404,9 @@ function createFaire(env, saved=null){
       for(const [dx,dy] of dirs){const x=p.x+dx,y=p.y+dy,k=key(x,y);if(!passable(x,y)||seen.has(k))continue;seen.add(k);q.push({x,y,path:[...p.path,{x,y}]});}}
     return null;
   }
-  function buildingSite(x,y){
+  function buildingSite(x,y,kind){
+    // A compact Bourbon starter kiosk shares the home tile without blocking foot traffic.
+    if(isHome(x,y))return kind==='stand'&&a.buildings.length===0&&env.cleared()>0&&!treeAt(x,y);
     if(!passable(x,y)||env.status(env.zone(x,y))!=='owned'||(x===home.x&&y===home.y)||!adjacent(x,y).length)return false;
     // Reject construction that turns a currently reachable corridor into a dead end.
     const reachable=(blocked)=>{const found=new Set(),q=[home];found.add(key(home.x,home.y));for(let i=0;i<q.length;i++){const p=q[i];for(const [dx,dy] of dirs){const xx=p.x+dx,yy=p.y+dy,k=key(xx,yy);if((blocked&&xx===x&&yy===y)||found.has(k)||!passable(xx,yy))continue;found.add(k);q.push({x:xx,y:yy});}}return found;};
@@ -1411,12 +1414,12 @@ function createFaire(env, saved=null){
     const z=env.zone(x,y);if(z>=0){let free=0;for(let j=0;j<env.grid;j++)for(let i=0;i<env.grid;i++)if(env.zone(i,j)===z&&!buildingAt(i,j))free++;if(free<2)return false;}
     return true;
   }
-  function findSite(){let best=null,dist=Infinity;for(let y=0;y<env.grid;y++)for(let x=0;x<env.grid;x++){if(!buildingSite(x,y))continue;const p=route(adjacent(x,y));if(p&&p.length<dist){dist=p.length;best={x,y};}}return best;}
+  function findSite(kind='stand'){if(buildingSite(home.x,home.y,kind)&&route([home])!==null)return {...home};let best=null,dist=Infinity;for(let y=0;y<env.grid;y++)for(let x=0;x<env.grid;x++){if(isHome(x,y)||!buildingSite(x,y,kind))continue;const p=route(adjacent(x,y));if(p&&p.length<dist){dist=p.length;best={x,y};}}if(!best&&buildingSite(home.x,home.y,kind)&&route([home])!==null)return {...home};return best;}
   function stateSave(){return {v:1,x:a.cx,y:a.cy,timber:a.timber,coins:a.coins,energy:a.energy,buildings:a.buildings.map(b=>({...b})),greeted:[...a.greeted],completed:a.completed,walked:a.walked,harvested:a.harvested,speed:a.speed,append:a.append,lastCleared:a.lastCleared};}
   function restore(s){
     const int=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
     if(!s||s.v!==1||s.lastCleared!==env.cleared()||!int(s.timber,maxStock)||!int(s.coins,maxStock)||!int(s.energy,30)||!int(s.completed,maxStock)||!int(s.walked,maxStock)||!int(s.harvested,maxStock)||!Array.isArray(s.buildings)||s.buildings.length>32||!Array.isArray(s.greeted)||s.greeted.length>20)return;
-    const seen=new Set(),bs=[];for(const b of s.buildings){if(!b||!Object.hasOwn(FAIRE_RECIPES,b.kind)||!inside(b.x,b.y)||env.status(env.zone(b.x,b.y))!=='owned'||treeAt(b.x,b.y)||(b.x===home.x&&b.y===home.y)||seen.has(key(b.x,b.y))||!int(b.stock,99)||!Number.isFinite(b.age)||b.age<0||b.age>=FAIRE_RECIPES[b.kind].period+1e-8)return;seen.add(key(b.x,b.y));bs.push({kind:b.kind,x:b.x,y:b.y,stock:b.stock,age:b.age});}
+    const seen=new Set(),bs=[];for(const b of s.buildings){if(!b||!Object.hasOwn(FAIRE_RECIPES,b.kind)||!inside(b.x,b.y)||env.status(env.zone(b.x,b.y))!=='owned'||treeAt(b.x,b.y)||(isHome(b.x,b.y)&&b.kind!=='stand')||seen.has(key(b.x,b.y))||!int(b.stock,99)||!Number.isFinite(b.age)||b.age<0||b.age>=FAIRE_RECIPES[b.kind].period+1e-8)return;seen.add(key(b.x,b.y));bs.push({kind:b.kind,x:b.x,y:b.y,stock:b.stock,age:b.age});}
     if(!s.greeted.every(i=>int(i,19)&&i<env.welcomed())||new Set(s.greeted).size!==s.greeted.length)return;
     for(const b of bs){const z=env.zone(b.x,b.y);if(z>=0){let free=0;for(let y=0;y<env.grid;y++)for(let x=0;x<env.grid;x++)if(env.zone(x,y)===z&&!seen.has(key(x,y)))free++;if(free<1)return;}}
     Object.assign(a,{timber:s.timber,coins:s.coins,energy:s.energy,buildings:bs,greeted:[...s.greeted],completed:s.completed,walked:s.walked,harvested:s.harvested,speed:s.speed==='walk'?'walk':'run',append:s.append!==false});
@@ -1443,8 +1446,8 @@ function createFaire(env, saved=null){
     let goals=null; a.job=j;a.elapsed=0;a.tool=null;
     if(j.type==='move')goals=passable(j.x,j.y)?[{x:j.x,y:j.y}]:[];
     if(['strike','harvest','inspect'].includes(j.type)){const t=env.tree(j.targetId);if(!t)return finish('That tree has changed. Choose it again.',false);if(j.type!=='inspect'&&(!env.canWork(t)||a.energy<1))return finish(a.energy<1?'Time to rest.':'That tree is not ready to work.',false);goals=adjacent(t.cell.x,t.cell.y);}
-    if(j.type==='build'){const r=FAIRE_RECIPES[j.kind];if(a.timber<r.timber||a.coins<r.coins||a.buildings.length>=32)return finish('Not enough supplies or building space.',false);const site=j.x===undefined?findSite():{x:j.x,y:j.y};if(!site||!buildingSite(site.x,site.y))return finish('No open owned building site. Clear another parcel.',false);Object.assign(j,site);goals=adjacent(j.x,j.y);}
-    if(j.type==='collect'){const b=j.x===undefined?a.buildings.filter(b=>b.stock>0).sort((b,c)=>Math.abs(b.x-a.cx)+Math.abs(b.y-a.cy)-Math.abs(c.x-a.cx)-Math.abs(c.y-a.cy))[0]:buildingAt(j.x,j.y);if(!b||!b.stock)return finish('No takings ready yet. Check back soon.',false);j.x=b.x;j.y=b.y;goals=adjacent(b.x,b.y);}
+    if(j.type==='build'){const r=FAIRE_RECIPES[j.kind];if(a.timber<r.timber||a.coins<r.coins||a.buildings.length>=32)return finish('Not enough supplies or building space.',false);const site=j.x===undefined?findSite(j.kind):{x:j.x,y:j.y};if(!site||!buildingSite(site.x,site.y,j.kind))return finish('No open owned building site. Clear another parcel.',false);Object.assign(j,site);goals=isHome(j.x,j.y)?[home]:adjacent(j.x,j.y);}
+    if(j.type==='collect'){const b=j.x===undefined?a.buildings.filter(b=>b.stock>0).sort((b,c)=>Math.abs(b.x-a.cx)+Math.abs(b.y-a.cy)-Math.abs(c.x-a.cx)-Math.abs(c.y-a.cy))[0]:buildingAt(j.x,j.y);if(!b||!b.stock)return finish('No takings ready yet. Check back soon.',false);j.x=b.x;j.y=b.y;goals=isHome(b.x,b.y)?[home]:adjacent(b.x,b.y);}
     if(j.type==='greet'){if(j.neighbor===undefined)j.neighbor=Array.from({length:env.welcomed()},(_,i)=>i).find(i=>!a.greeted.includes(i));if(j.neighbor===undefined||j.neighbor>=env.welcomed())return finish('Clear a parcel to meet new neighbors.',false);goals=[home];}
     if(j.type==='rest')goals=[home];
     if(goals){const p=route(goals);if(!p)return finish('No clear path to that destination.',false);a.path=p;}
@@ -1454,7 +1457,7 @@ function createFaire(env, saved=null){
   function work(dt){const j=a.job;if(!j)return;a.elapsed+=dt;const spec=FAIRE_ACTIONS[j.type],duration=j.type==='build'?FAIRE_RECIPES[j.kind].seconds:spec.seconds;if(a.elapsed+1e-9<duration)return;
     switch(j.type){
       case 'strike':case 'harvest':{const t=env.tree(j.targetId);if(!t||!env.canWork(t)||a.energy<1)return finish(a.energy<1?'Out of energy. Rest at Bourbon.':'Tree is no longer available.',false);if(t.cooldown>1e-8)return;const final=t.hits===env.hits-1;if(!env.strike(t.id))return finish('Strike rejected.',false);a.energy--;env.save();if(j.type==='harvest'&&!final){a.elapsed=0;return;}if(final)a.harvested=cap(a.harvested+1);return finish(final?'Timber will arrive when the tree falls.':'Strike complete.');}
-      case 'build':{const r=FAIRE_RECIPES[j.kind];if(!buildingSite(j.x,j.y)||a.timber<r.timber||a.coins<r.coins)return finish('Building site or supplies changed.',false);a.timber-=r.timber;a.coins-=r.coins;a.buildings.push({kind:j.kind,x:j.x,y:j.y,stock:0,age:0});return finish(r.name+' is open for business!');}
+      case 'build':{const r=FAIRE_RECIPES[j.kind];if(!buildingSite(j.x,j.y,j.kind)||a.timber<r.timber||a.coins<r.coins)return finish('Building site or supplies changed.',false);a.timber-=r.timber;a.coins-=r.coins;a.buildings.push({kind:j.kind,x:j.x,y:j.y,stock:0,age:0});return finish(r.name+' is open for business!');}
       case 'collect':{const b=buildingAt(j.x,j.y);if(!b||!b.stock)return finish('Nothing to collect yet.',false);const n=b.stock;b.stock=0;a.coins=cap(a.coins+n);return finish('Collected '+n+' coins.');}
       case 'greet':{if(j.neighbor>=env.welcomed())return finish('Neighbor is not here yet.',false);if(!a.greeted.includes(j.neighbor))a.greeted.push(j.neighbor);return finish('A new friend in Bourbon!');}
       case 'inspect':{const t=env.tree(j.targetId);return finish(t?'Inspected '+t.model.S.name+'.':'That tree has changed.',!!t);}
@@ -1465,7 +1468,7 @@ function createFaire(env, saved=null){
   function tick(dt){if(env.paused())return;const delta=env.cleared()-a.lastCleared;if(delta>0){a.timber=cap(a.timber+3*delta);a.lastCleared=env.cleared();notify('Timber harvested · +'+3*delta);env.save();}
     a.clock+=dt;
     for(const b of a.buildings){const r=FAIRE_RECIPES[b.kind];b.age+=dt;while(b.age+1e-9>=r.period){b.age=Math.max(0,b.age-r.period);const old=b.stock;b.stock=Math.min(99,b.stock+r.yield);if(b.stock!==old){env.changed();env.save();}}}
-    if(!a.job&&a.queue.length){start(a.queue.shift());return;}
+    if(!a.job&&a.queue.length){const next=a.queue[0];if(next.type==='build'&&a.timber<FAIRE_RECIPES[next.kind].timber&&env.trees().some(t=>t.phase==='falling'))return;start(a.queue.shift());return;}
     if(!a.job)return;
     if(a.phase==='travel'){const next=a.path[0];if(!next){beginWork();return;}if(!passable(next.x,next.y)){a.x=a.cx;a.y=a.cy;return finish('The path changed. Choose a new route.',false);}const dx=next.x-a.x,dy=next.y-a.y,dist=Math.hypot(dx,dy),speed=a.speed==='run'?3.8:2.2;const face=(dx-dy);if(Math.abs(face)>.0001)a.facing=face>0?1:-1;a.clip=a.speed;if(dist<=speed*dt+1e-8){a.x=a.cx=next.x;a.y=a.cy=next.y;a.path.shift();if(!a.path.length)beginWork();}else{a.x+=dx/dist*speed*dt;a.y+=dy/dist*speed*dt;}return;}
     if(a.phase==='work')work(dt);
@@ -1510,7 +1513,7 @@ function initHouse(){faireReady=true;foxAtlas=new Image();foxAtlas.onload=()=>dr
 for(let slot=0;slot<POPULATION;slot++)spawn(slot);restoreProgress();faire=newFaire(progressSession.restored?progressSession.candidate?.faire:null);domReady();initWoodland();initHouse();
 
 /* Opt-in test surfaces: deterministic world clock; versioned object identities. */
-if(DEBUG)Object.defineProperty(window,'RAVENWOOD_DEBUG',{value:Object.freeze({snapshot,sim,house:()=>JSON.parse(JSON.stringify(faire.a)),treeSignature:()=>JSON.stringify(state.trees.map(t=>({id:t.id,seed:t.seed,cell:t.cell,H:t.model.H,items:t.model.items}))),hitPoint:id=>{const t=state.trees.find(x=>x.id===id)||selected();if(!t)return null;const s=t.sprite,r=treeRect(t);for(let y=Math.floor(s.ah/2);y<s.ah;y+=2)for(let x=0;x<s.aw;x+=2)if(s.alpha[y*s.aw+x]>100)return[r.x+x/dpr*r.d,r.y+y/dpr*r.d];return null}})});
+if(DEBUG)Object.defineProperty(window,'RAVENWOOD_DEBUG',{value:Object.freeze({snapshot,sim,house:()=>JSON.parse(JSON.stringify(faire.a)),deployment:()=>({version:VERSION,url:window.location.href,origin:window.location.origin,world:WORLD,storage:persistenceStatus(),motion:reducedMotion(),atlas:!!foxAtlas?.naturalWidth,backdrop:!!sceneryImage?.naturalWidth,hidden:document.hidden}),treeSignature:()=>JSON.stringify(state.trees.map(t=>({id:t.id,seed:t.seed,cell:t.cell,H:t.model.H,items:t.model.items}))),hitPoint:id=>{const t=state.trees.find(x=>x.id===id)||selected();if(!t)return null;const s=t.sprite,r=treeRect(t);for(let y=Math.floor(s.ah/2);y<s.ah;y+=2)for(let x=0;x<s.aw;x+=2)if(s.alpha[y*s.aw+x]>100)return[r.x+x/dpr*r.d,r.y+y/dpr*r.d];return null}})});
 if(TEST)Object.defineProperty(window,'RAVENWOOD_TEST',{value:Object.freeze({
   step:stepManual,command:cmd=>applyCommand(cmd),select:id=>applyCommand({type:'select',targetId:id}),strike:id=>applyCommand({type:'strike',targetId:id}).accepted,
   log:eventLog,reset:()=>{resetWorld();return sim()},replay,
